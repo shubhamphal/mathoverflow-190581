@@ -3324,8 +3324,8 @@ private lemma map_rHs {m : ℕ} (g₁ g₂ : SmoothMetric 6 (Mf m))
     (hscale : ∀ p ∈ U, ∀ q ∈ U, riemDist g₁ p q ≤ η →
       riemDist g₂ (f p) (f q) ≤ ofR c * riemDist g₁ p q) :
     rHs g₂ (f '' U) ≤ ofR (c ^ 6) * rHs g₁ U := by
-  let ed₁ : Set (Mf m) → ENNReal := @Metric.ediam (Mf m) (rEM g₁).1.toPseudoEMetricSpace
-  let ed₂ : Set (Mf m) → ENNReal := @Metric.ediam (Mf m) (rEM g₂).1.toPseudoEMetricSpace
+  let ed₁ : Set (Mf m) → ENNReal := @Metric.ediam (Mf m) (rEM g₁).1.toEDist
+  let ed₂ : Set (Mf m) → ENNReal := @Metric.ediam (Mf m) (rEM g₂).1.toEDist
   have hpow : ofR c ^ (6 : ℝ) = ofR (c ^ 6) := by
     rw [ENNReal.ofReal_rpow_of_pos hc, show (6 : ℝ) = ((6 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
   let em₁ : EMetricSpace (Mf m) := (rEM g₁).1; let em₂ : EMetricSpace (Mf m) := (rEM g₂).1
@@ -3366,9 +3366,9 @@ private lemma map_rHs {m : ℕ} (g₁ g₂ : SmoothMetric 6 (Mf m))
     rintro _ ⟨p, hp, rfl⟩; rcases Set.mem_iUnion.mp (hcov hp) with ⟨n, hpn⟩
     exact Set.mem_iUnion.mpr ⟨n, p, ⟨hpn, hp⟩, rfl⟩
   have hdiam_le : ∀ n, ed₂ (t' n) ≤ ofR c * ed₁ (t n) := fun n => by
-    let step [PseudoEMetricSpace (Mf m)] := Metric.ediam_le (s := t' n) (d := ofR c * ed₁ (t n))
-    refine @step em₂.toPseudoEMetricSpace ?_
-    rintro _ ⟨p, ⟨hpt, hpU⟩, rfl⟩ _ ⟨q, ⟨hqt, hqU⟩, rfl⟩
+    refine sSup_le ?_
+    rintro _ ⟨_, ⟨p, ⟨hpt, hpU⟩, rfl⟩, _, ⟨q, ⟨hqt, hqU⟩, rfl⟩, rfl⟩
+    change riemDist g₂ (f p) (f q) ≤ _
     have hpq : riemDist g₁ p q ≤ ed₁ (t n) := (riemEMetric_edist g₁ p q) ▸
         (let st [PseudoEMetricSpace (Mf m)] := Metric.edist_le_ediam_of_mem (s := t n)
          @st em₁.toPseudoEMetricSpace hpt hqt)
@@ -3888,7 +3888,7 @@ private lemma rHs_pos (m : ℕ) : 0 < rHs (gBs m) Set.univ := by
       have hcomp := mfderiv_comp q (hsub_f.differentiableAt.mdifferentiableAt) hde
       have hfeq : mfderiv I6 I1
           (fun y : Model 6 => Lu y - Lu x₀) (e q) = Lu := by
-        rw [mfderiv_eq_fderiv, hsub_f.fderiv]
+        rw [mfderiv_eq_fderiv, hsub_f.fderiv]; rfl
       change δ * (@abs ℝ _ _ (mfderiv _ _ ((fun y => Lu y - Lu x₀) ∘ e) q v)) ≤ _; rw [hcomp, hfeq]
       change δ * |Lu (mfderiv I6 I6 e q v)| ≤ _; set mv : Model 6 := mfderiv I6 I6 e q v
       have hcs : |Lu mv| ≤ ‖mv‖ := by

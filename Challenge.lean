@@ -7,6 +7,8 @@ public import Mathlib.MeasureTheory.Measure.Hausdorff
 
 @[expose] public section
 
+set_option maxSynthPendingDepth 3
+
 namespace Mathoverflow190581
 
 abbrev Model (n : ℕ) := EuclideanSpace ℝ (Fin n)
