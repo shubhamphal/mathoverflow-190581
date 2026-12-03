@@ -3370,8 +3370,8 @@ private lemma map_rHs {m : ℕ} (g₁ g₂ : SmoothMetric 6 (Mf m))
     refine iSup₂_le ?_; rintro _ ⟨q, ⟨hqt, hqU⟩, rfl⟩
     change riemDist g₂ (f p) (f q) ≤ _
     have hpq : riemDist g₁ p q ≤ ed₁ (t n) := (riemEMetric_edist g₁ p q) ▸
-        (let st [PseudoEMetricSpace (Mf m)] := Metric.edist_le_ediam_of_mem (s := t n)
-         @st em₁.toPseudoEMetricSpace hpt hqt)
+        (show @EDist.edist (Mf m) em₁.toEDist p q ≤ ed₁ (t n) from
+         le_iSup₂_of_le p hpt (le_iSup₂_of_le q hqt le_rfl))
     rw [riemEMetric_edist]
     exact (hscale p hpU q hqU (hpq.trans ((hdiam n).trans (min_le_left _ _)))).trans
       (mul_le_mul_of_nonneg_left hpq bot_le)
