@@ -3366,8 +3366,8 @@ private lemma map_rHs {m : ℕ} (g₁ g₂ : SmoothMetric 6 (Mf m))
     rintro _ ⟨p, hp, rfl⟩; rcases Set.mem_iUnion.mp (hcov hp) with ⟨n, hpn⟩
     exact Set.mem_iUnion.mpr ⟨n, p, ⟨hpn, hp⟩, rfl⟩
   have hdiam_le : ∀ n, ed₂ (t' n) ≤ ofR c * ed₁ (t n) := fun n => by
-    refine sSup_le ?_
-    rintro _ ⟨_, ⟨p, ⟨hpt, hpU⟩, rfl⟩, _, ⟨q, ⟨hqt, hqU⟩, rfl⟩, rfl⟩
+    refine iSup₂_le ?_; rintro _ ⟨p, ⟨hpt, hpU⟩, rfl⟩
+    refine iSup₂_le ?_; rintro _ ⟨q, ⟨hqt, hqU⟩, rfl⟩
     change riemDist g₂ (f p) (f q) ≤ _
     have hpq : riemDist g₁ p q ≤ ed₁ (t n) := (riemEMetric_edist g₁ p q) ▸
         (let st [PseudoEMetricSpace (Mf m)] := Metric.edist_le_ediam_of_mem (s := t n)
