@@ -1,0 +1,812 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\leandecl}[1]{\texttt{#1}}
+
+\title[Non-Isometric Conformal Deformations of Constant Scalar Curvature]{Non-Isometric Conformal Deformations of Constant Scalar Curvature and Fixed Volume on Compact Connected Manifolds}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 53C21; Secondary 34C25, 53C18, 53C30, 58J60}
+\keywords{Constant scalar curvature, Yamabe equation, conformal class, non-isometric deformation, solvmanifold, Schoen--Delaunay solution, Ricci curvature, systole}
+
+\begin{document}
+
+\begin{abstract}
+We construct, on a countably infinite family of topologically distinct compact connected smooth six-dimensional manifolds, smooth one-parameter families of Riemannian metrics varying inside a single conformal class that share an identical strictly positive constant scalar curvature and an identical finite positive Riemannian volume while remaining pairwise non-isometric. This answers in the affirmative a question posed by Klaus Kr\"oncke in 2014. Specifically, for each positive integer $m$, let $A_m = \bigl(\begin{smallmatrix} m^2 + 1 & m \\ m & 1 \end{smallmatrix}\bigr) \in \mathrm{SL}(2, \mathbb{Z})$ be a symmetric hyperbolic unimodular matrix with eigenvalues $\varphi_m^{\pm 2}$, where $\varphi_m = (m + \sqrt{m^2 + 4})/2$ and $\lambda_m = 2 \log \varphi_m > 0$, and let $M_m = \mathrm{Sol}_{A_m} \times S^3$ be the product of the compact mapping-torus three-dimensional solvmanifold $\mathrm{Sol}_{A_m}$ with the round three-sphere $S^3$ of radius $r_m = \sqrt{6 / (R_{0,m} + 2 \lambda_m^2)}$, where $R_{0,m} = \max(25 \pi^2, 5 \lambda_m^2)$. Equipping $M_m$ with the product metric $g_m^{(0)} = g_{\mathrm{Sol},m} + r_m^2 g_{S^3}$ of constant scalar curvature $R_{0,m}$, we construct a smooth positive solution $u_m : \mathbb{R} \to (0, \infty)$ of the autonomous Yamabe equation $-5 u_m'' + R_{0,m} u_m = R_{0,m} u_m^2$ of minimal period $1$ and translate its phase along the base circle to define $g_{m,t} = u_m(\theta + 1/2 + \beta_m t) g_m^{(0)}$ for $t \in [0, 1]$ and a calibrated shift $\beta_m \in (0, 1/8]$. Unimodularity of $\mathrm{Sol}_3$ preserves both the constant scalar curvature $R_{0,m}$ and the total volume, whereas the absence of a global circle isometry causes the systole of the unique Ricci-extremal flat two-torus fiber to decrease strictly with $t$, precluding any isometry between $g_{m,s}$ and $g_{m,t}$ for $s \neq t$. For $m = 1$, $A_1$ is Arnold's cat matrix and $R_{0,1} = 25 \pi^2$. A companion maximum-principle obstruction shows that strict positivity of the constant scalar curvature is essential.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem and geometric context}\label{subsec:problem}
+
+On December 12, 2014, Klaus Kr\"oncke asked on MathOverflow \cite{Kro14} (under the title \emph{Continuous family of constant scalar curvature metrics}) whether there exist a compact smooth manifold $M$ of dimension $n$ and a continuous family of smooth Riemannian metrics $\{g_t\}_{t \in [0, 1]}$, with respect to the $C^\infty$ topology on $M$, satisfying the following four geometric properties simultaneously:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.4em]
+\item every $g_t$ has the same constant scalar curvature $c \in \mathbb{R}$;
+\item all metrics $g_t$ belong to a single conformal class $[g_0]$;
+\item the total Riemannian volume $\mathrm{Vol}(M, g_t)$ is independent of $t$;
+\item for all $s \neq t$ in $[0, 1]$, the Riemannian manifolds $(M, g_s)$ and $(M, g_t)$ are not isometric.
+\end{enumerate}
+In the comments below the problem statement (December 12--14, 2014), Rbega pointed out the trivial family of constant rescalings $(1 + t) g_0$ of a flat metric $g_0$ on a torus $\mathbb{T}^n$, Klaus Kr\"oncke clarified that constant rescalings are to be excluded by adding condition~(3) that total volume is preserved (observing that this requirement is automatic whenever the common constant scalar curvature $c$ is nonzero), and BS.\ pointed toward the Yamabe problem and the existence of non-trivial higher critical levels of the Yamabe functional on conformal classes. As Kr\"oncke already noted in the problem statement, familiar examples such as conformal deformations of the round sphere---and likewise rotational translates of periodic Schoen--Delaunay solutions along the circle factor of $S^1 \times S^{n-1}$---satisfy the constant scalar curvature, conformal equivalence, and volume-preservation requirements without being pairwise non-isometric, so the crux is to maintain conditions (1)--(3) while breaking all ambient diffeomorphism equivalences between distinct parameters. We consider only compact connected manifolds throughout, since on a disconnected union $M_1 \sqcup M_2$ one can vary constant scaling factors between scalar-flat components at fixed total volume without solving a genuinely coupled conformal problem.
+
+Recall that for a smooth Riemannian metric $g_0$ on a compact $n$-manifold $M$ ($n \ge 3$) and a smooth positive function $\varphi \in C^\infty(M)$, the conformally rescaled metric $g = \varphi^{4/(n-2)} g_0$ has scalar curvature
+\[
+R_g = \varphi^{-\frac{n+2}{n-2}} \left( -\frac{4(n-1)}{n-2} \Delta_{g_0} \varphi + R_{g_0} \varphi \right),
+\]
+where $\Delta_{g_0} \varphi = g_0^{ij}(\partial_i \partial_j \varphi - \Gamma_{ij}^a \partial_a \varphi)$ denotes the analyst's Laplace--Beltrami operator with nonpositive spectrum \cite{LP87}. In dimension $n = 6$, the conformal exponent simplifies to $4/(n-2) = 1$ and $(n+2)/(n-2) = 2$: writing $u = \varphi > 0$ so that $g = u g_0$, the constant scalar curvature equation $R_g \equiv R_0$ takes the quadratic semilinear form
+\begin{equation}\label{eq:yamabe6}
+-5 \Delta_{g_0} u + R_{g_0} u = R_0 u^2,
+\end{equation}
+while the six-dimensional Riemannian volume is $\mathrm{Vol}(M, u g_0) = \int_M u^3 \, d\mathrm{Vol}_{g_0}$.
+
+When $R_{g_0} \le 0$, unit-volume solutions of the Yamabe equation in $[g_0]$ are unique by the maximum principle (see \cite{LP87} and Theorem~\ref{thm:obstruction} below), so no non-trivial continuous family can exist at all. When $R_{g_0} > 0$, Obata's theorem \cite{Oba71} implies uniqueness in any conformal class containing an Einstein metric other than the round sphere, while on $(S^n, g_{\mathrm{round}})$ every constant scalar curvature metric in $[g_{\mathrm{round}}]$ is pulled back from $g_{\mathrm{round}}$ by a M\"obius transformation and therefore has fixed isometry class upon normalizing the volume. On $S^1(L) \times S^{n-1}$, Kobayashi \cite{Kob87} and Schoen \cite{Sch89} discovered arbitrarily many unit-volume constant scalar curvature metrics in $[dt^2 + g_{S^{n-1}}]$ as $L \to \infty$, parameterized by nonconstant periodic radial (Delaunay-type) solutions of the Yamabe ordinary differential equation. Translating a periodic solution $u(\theta) \mapsto u(\theta + \tau)$ produces a smooth circle of distinct metrics in $[dt^2 + g_{S^{n-1}}]$ with identical constant scalar curvature and identical volume, but the rigid circle rotation $(\theta, \omega) \mapsto (\theta + \tau, \omega)$ is an isometry between them. The subsequent bifurcation and multiplicity constructions on Riemannian products \cite{dLPZ12,Pet10}, isoparametric foliations \cite{HP14}, harmonic Riemannian submersions and sphere bundles \cite{OP16,OP20}, warped products \cite{Rui19}, high-energy glued solutions \cite{Pol93}, and complete periodic metrics \cite{ACPW26} either produce discrete sequences of non-isometric conformal metrics of distinct energies and scalar curvatures, exhibit symmetry-generated continuous orbits of pairwise isometric metrics, or take place on noncompact manifolds. It is also worth noting that in dimensions $n \ge 25$, the blow-up constructions of Brendle \cite{Bre08} and Brendle--Marques \cite{BM09} reveal noncompactness of the full Yamabe solution set, whereas for $3 \le n \le 24$ (for conformal classes not conformally equivalent to the round sphere) the Khuri--Marques--Schoen compactness theorem \cite{KMS09} shows that the set of all positive unit-volume solutions of a fixed constant scalar curvature in $[g_0]$ is $C^{2,\alpha}$-compact.
+
+\subsection{Symmetry mechanism and statement of main results}\label{subsec:results}
+
+The mechanism underlying our construction exploits a gap between local Killing fields on the universal cover and global symmetries of a cocompact lattice in Thurston's three-dimensional $\mathrm{Sol}$ geometry \cite{Thu82}. Consider the unimodular solvable Lie group $\widetilde{\mathrm{Sol}}_3 = \mathbb{R} \ltimes \mathbb{R}^2$ endowed with the left-invariant Riemannian metric
+\[
+\widetilde{g}_{\mathrm{Sol},m} = d\theta^2 + e^{-2 \lambda_m \theta} \, dx_1^2 + e^{2 \lambda_m \theta} \, dx_2^2,
+\]
+where $\lambda_m > 0$. For every $\tau \in \mathbb{R}$, the one-parameter group of diffeomorphisms
+\[
+\Phi_\tau(\theta, x_1, x_2) = \bigl(\theta + \tau, \; e^{\lambda_m \tau} x_1, \; e^{-\lambda_m \tau} x_2\bigr)
+\]
+is an isometry of $\widetilde{g}_{\mathrm{Sol},m}$ generated by the Killing field $\partial_\theta + \lambda_m x_1 \partial_{x_1} - \lambda_m x_2 \partial_{x_2}$. It shifts the horizontal foliation $\{\theta = \mathrm{const}\}$ by $\tau$ while applying the unimodular hyperbolic rescaling $\mathrm{diag}(e^{\lambda_m \tau}, e^{-\lambda_m \tau})$ to the $\mathbb{R}^2$-fibers. If $\Lambda_m \subset \mathbb{R}^2$ is a rank-two lattice preserved by $\mathrm{diag}(e^{\lambda_m}, e^{-\lambda_m})$, the semidirect lattice $\Gamma_m = \mathbb{Z} \ltimes \Lambda_m$ acts freely, properly discontinuously, and cocompactly by isometries on $(\widetilde{\mathrm{Sol}}_3, \widetilde{g}_{\mathrm{Sol},m})$, yielding a compact connected three-manifold $\mathrm{Sol}_{A_m} = \Gamma_m \backslash \widetilde{\mathrm{Sol}}_3$ fibering over $S^1 = \mathbb{R}/\mathbb{Z}$ with flat two-torus fibers $T_\theta^2 = (\mathbb{R}^2 / \Lambda_m, e^{-2\lambda_m \theta} dx_1^2 + e^{2\lambda_m \theta} dx_2^2)$. Three structural features combine as follows:
+\begin{itemize}[leftmargin=2em]
+\item The fiber volume density $\sqrt{\det \widetilde{g}_{\mathrm{Sol},m}} = \sqrt{1 \cdot e^{-2\lambda_m \theta} \cdot e^{2\lambda_m \theta}} = 1$ is independent of $\theta$, and the mean curvature of every horizontal torus $T_\theta^2$ vanishes identically ($\lambda_m - \lambda_m = 0$). Hence on the six-manifold $M_m = \mathrm{Sol}_{A_m} \times S^3$ with product metric $g_m^{(0)} = g_{\mathrm{Sol},m} + r_m^2 g_{S^3}$, the Laplace--Beltrami operator acting on any base function $w(\theta)$ reduces purely to $\Delta_{g_m^{(0)}} w = w''(\theta)$, and the total volume of $w(\theta) g_m^{(0)}$ factors as $\mathrm{Vol}(M_m, g_m^{(0)}) \int_0^1 w(\theta)^3 \, d\theta$.
+\item Consequently, if $u_m : \mathbb{R} \to (0, \infty)$ is a nonconstant smooth $1$-periodic solution of $-5 u_m'' + R_{0,m} u_m = R_{0,m} u_m^2$, where $R_{0,m} = R_{g_m^{(0)}} > 0$, then every phase translate $w_{m,t}(\theta) = u_m(\theta + 1/2 + \beta_m t)$ descends to $M_m$ and defines a metric $g_{m,t} = w_{m,t} g_m^{(0)}$ in $[g_m^{(0)}]$ with constant scalar curvature $R_{0,m}$ and $t$-independent volume.
+\item On the universal cover $\widetilde{\mathrm{Sol}}_3 \times S^3$, all metrics $\widetilde{g}_{m,t}$ are mutually isometric via $\Phi_{-\beta_m t} \times \mathrm{id}_{S^3}$, so all pointwise curvature invariants (such as the distribution of eigenvalues of the Ricci tensor) are independent of $t$. Globally on $M_m$, however, $\Phi_\tau$ fails to normalize $\Gamma_m$ for non-integral $\tau$ because the flat tori $T_\theta^2$ undergo genuine Teichm\"uller drift in the moduli space of flat two-tori. Pinning the unique horizontal slice $\Sigma_{m,t} = \{\theta \equiv -\beta_m t \pmod 1\} \times S^3$ via the strict global maximum of the directional Ricci curvature of $g_{m,t}$, and isolating the tangent bundle of the $T^2$-fiber inside $T \Sigma_{m,t}$ as a strictly separated Ricci eigenspace, shows that the systole of the extremal flat two-torus fiber is a global diffeomorphism invariant of $(M_m, g_{m,t})$ that decreases strictly with $t \in [0, 1]$.
+\end{itemize}
+
+Our main results are the following. In all statements below, the total volume is the six-dimensional Riemannian Hausdorff measure $\mathcal{H}^6_{d_g}(M)$ (which coincides up to the universal constant $\omega_6$ with the classical Riemannian volume $\int_M d\mathrm{Vol}_g$), and two smooth Riemannian metrics $g, h$ on $M$ are called isometric if there exists a $C^\infty$ diffeomorphism $e : M \to M$ with $e^* h = g$.
+
+\begin{theorem}\label{thm:connected}
+There exist a compact, connected, second-countable, Hausdorff smooth six-manifold $M$ (explicitly $M = \mathrm{Sol}_{A_1} \times S^3$, where $A_1 = \bigl(\begin{smallmatrix} 2 & 1 \\ 1 & 1 \end{smallmatrix}\bigr)$) and a family of smooth Riemannian metrics $\{g_t\}_{t \in [0, 1]}$ on $M$ satisfying:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item the map $t \mapsto g_t$ is continuous in the $C^\infty$ topology (indeed every spatial derivative of every local coordinate component $g_{t,ij}(x)$ is jointly continuous in $(t, x)$);
+\item every metric $g_t$ has constant scalar curvature $R_{g_t} \equiv 25 \pi^2$ on $M$;
+\item for all $s, t \in [0, 1]$, there exists a smooth strictly positive function $u_{s,t} \in C^\infty(M)$ such that $g_t = u_{s,t} g_s$;
+\item the total volume $\mathrm{Vol}(M, g_t)$ satisfies $0 < \mathrm{Vol}(M, g_t) < \infty$ and $\mathrm{Vol}(M, g_s) = \mathrm{Vol}(M, g_t)$ for all $s, t \in [0, 1]$;
+\item for all $s, t \in [0, 1]$ with $s \neq t$, the Riemannian manifolds $(M, g_s)$ and $(M, g_t)$ are not isometric.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:connected} is the case $m = 1$ of an infinite family indexed by all positive integers $m \ge 1$.
+
+\begin{theorem}\label{thm:infinite}
+For every integer $m \ge 1$, let
+\[
+A_m = \begin{pmatrix} m^2 + 1 & m \\ m & 1 \end{pmatrix} \in \mathrm{SL}(2, \mathbb{Z}), \qquad
+\varphi_m = \frac{m + \sqrt{m^2 + 4}}{2}, \qquad
+\lambda_m = 2 \log \varphi_m,
+\]
+and set
+\[
+R_{0,m} = \max\bigl(25 \pi^2, \, 5 \lambda_m^2\bigr) > 0, \qquad
+r_m = \sqrt{\frac{6}{R_{0,m} + 2 \lambda_m^2}}.
+\]
+On the compact, connected, second-countable, Hausdorff smooth six-dimensional manifold $M_m = \mathrm{Sol}_{A_m} \times S^3$, there exists a one-parameter family of smooth Riemannian metrics $\{g_{m,t}\}_{t \in [0, 1]}$ continuous in the $C^\infty$ topology, lying in the single conformal class $[g_m^{(0)}]$, having identical constant positive scalar curvature $R_{g_{m,t}} \equiv R_{0,m}$ and identical finite positive Riemannian volume $0 < \mathrm{Vol}(M_m, g_{m,t}) < \infty$, such that $(M_m, g_{m,s})$ and $(M_m, g_{m,t})$ are pairwise non-isometric for all $s \neq t$ in $[0, 1]$.
+\end{theorem}
+
+The manifolds $M_m$ for $m \ge 1$ are pairwise non-homeomorphic and non-homotopy-equivalent, as detected by the torsion subgroup of their first integral homology $H_1(M_m; \mathbb{Z}) \cong H_1(\mathrm{Sol}_{A_m}; \mathbb{Z}) \cong \mathbb{Z} \oplus \mathrm{coker}(A_m - I_2)$.
+
+\begin{proposition}\label{prop:monodromy}
+For every integer $m \ge 1$, the matrix $A_m$ satisfies $\det(A_m) = 1$, $\mathrm{tr}(A_m) = m^2 + 2 \ge 3$, and
+\[
+\mathbb{Z}^2 / (A_m - I_2)\mathbb{Z}^2 \cong (\mathbb{Z}/m\mathbb{Z}) \times (\mathbb{Z}/m\mathbb{Z}),
+\]
+which has finite cardinality $m^2$.
+\end{proposition}
+
+Finally, we record the sharp maximum-principle obstruction in nonpositive scalar curvature showing that strict positivity $R_{0,m} > 0$ is necessary for any non-trivial conformal family of constant scalar curvature and fixed volume.
+
+\begin{theorem}\label{thm:obstruction}
+Let $(M, g)$ be a compact nonempty smooth Riemannian $n$-manifold, let $\kappa > 0$, $q > 1$, and $R_0, c \in \mathbb{R}$, and let $u \in C^\infty(M)$ be a strictly positive solution of $-\kappa \Delta_g u + R_0 u = c u^q$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item If $R_0 < 0$, then $c < 0$ and $u$ is constant on $M$; if in addition $c = R_0$, then $u \equiv 1$ on $M$.
+\item If $R_0 = 0$, then $c = 0$ and $\Delta_g u \equiv 0$ on $M$ (hence $u$ is constant on every connected component of $M$). In particular, any $1$-periodic $C^2$ function $u : \mathbb{R} \to (0, \infty)$ satisfying $-\kappa u''(\theta) = c u(\theta)^q$ has $c = 0$ and is constant.
+\end{enumerate}
+\end{theorem}
+
+For any $n \ge 3$, applying Theorem~\ref{thm:obstruction} with $\kappa = 4(n-1)/(n-2) > 0$ and $q = (n+2)/(n-2) > 1$ forces $u \equiv 1$ whenever $R_0 = c < 0$, and forces $c = 0$ together with constant $u$ (hence $u \equiv 1$ once $\mathrm{Vol}(M, u^{4/(n-2)} g) = \mathrm{Vol}(M, g)$) on any connected $M$ whenever $R_0 = 0$.
+
+\begin{remark}[Compactness regime and moduli curve]\label{rem:compactness}
+Every manifold $M_m$ in Theorem~\ref{thm:infinite} has dimension $n = 6 \le 24$, lying strictly within the Khuri--Marques--Schoen compactness range \cite{KMS09} (and $M_m$ is not conformally equivalent to $S^6$ since $\pi_1(M_m) \cong \mathbb{Z} \ltimes_{A_m} \mathbb{Z}^2$ is infinite). Thus the families $\{g_{m,t}\}_{t \in [0, 1]}$ are non-isolated not only as solutions of the Yamabe partial differential equation~\eqref{eq:yamabe6} on $(M_m, g_m^{(0)})$ (where the linearized Yamabe operator $-5 \Delta_{g_m^{(0)}} + R_{0,m}(1 - 2 w_{m,t})$ admits the non-trivial kernel element $\partial_\theta w_{m,t}$), but also in the geometric moduli space of unit-volume constant scalar curvature metrics in $[g_m^{(0)}]$ modulo $\mathrm{Diff}(M_m)$: the map $t \mapsto [g_{m,t}] \in \mathcal{M}_{\mathrm{csc}}([g_m^{(0)}]) / \mathrm{Diff}(M_m)$ is injective on $[0, 1]$ and remains injective modulo homotheties because both $R_{g_{m,t}}$ and $\mathrm{Vol}(M_m, g_{m,t})$ are fixed. The same mechanism works in every dimension $n = 3 + d \ge 5$ by taking $\mathrm{Sol}_{A_m} \times S^d$ ($d \ge 2$), since $\mathrm{Ric}_{S^d} = (d - 1) g_{S^d}$ has positive curvature and the reduced Yamabe equation $-\frac{4(n-1)}{n-2} \varphi'' + R_0 \varphi = R_0 \varphi^{(n+2)/(n-2)}$ maintains the same Hamiltonian pendulum structure; the choice $n = 6$ ($d = 3$) makes the conformal power $4/(n-2) = 1$ integral and yields clean closed-form algebraic expressions throughout.
+\end{remark}
+
+\begin{remark}[Quantitative invariants for $m = 1, 2, 3$]\label{rem:numeric}
+Table~\ref{tab:invariants} summarizes the numerical values of the geometric parameters in Theorem~\ref{thm:infinite} for the first three manifolds $M_1, M_2, M_3$. Note that $5 \lambda_m^2 < 25 \pi^2 \approx 246.740110$ for all $1 \le m \le 33$, so $R_{0,m} = 25 \pi^2$ and the periodic profile $u_m = u_1$ is identical across $1 \le m \le 33$, with turning points $u_- \approx 0.457857$ and $u_+ \approx 1.386327$, Hamiltonian energy $E_* = \frac{5}{2}(u')^2 + R_{0,1}(\frac{1}{3} u^3 - \frac{1}{2} u^2) \approx -17.968259$, and volume factor $\int_0^1 u_1(\theta)^3 \, d\theta \approx 0.965981$; our proofs are completely free of floating-point approximations for every $m \ge 1$.
+\end{remark}
+
+\begin{table}[htbp]
+\centering
+\caption{Geometric invariants and extremal fiber systole drop for $M_m = \mathrm{Sol}_{A_m} \times S^3$ ($m = 1, 2, 3$), with $R_{0,m} = 25 \pi^2 \approx 246.740110$ and $u_- \approx 0.457857$.}\label{tab:invariants}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$m$ & $\varphi_m$ & $\lambda_m$ & $r_m$ & $\beta_m$ & Ricci spectrum at $u_-$ & $\mathrm{sys}(T^2)^2 / u_-$ ($t = 0 \to 1$) \\
+\midrule
+$1$ & $1.618034$ & $0.962424$ & $0.155357$ & $0.125000$ & $(-150.1269,\,-29.2162^{(2)},\,151.7664^{(3)})$ & $1.000000 \to 0.920442$ \\
+$2$ & $2.414214$ & $1.762747$ & $0.154012$ & $0.098305$ & $(-159.6539,\,-29.2162^{(2)},\,154.9421^{(3)})$ & $1.000000 \to 0.810660$ \\
+$3$ & $3.302776$ & $2.389526$ & $0.152451$ & $0.055345$ & $(-171.0224,\,-29.2162^{(2)},\,158.7316^{(3)})$ & $1.000000 \to 0.812534$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Organization of the paper}\label{subsec:org}
+
+In Section~\ref{sec:monodromy} we establish Proposition~\ref{prop:monodromy}, diagonalize $A_m$ in an explicit orthonormal eigenbasis of $\mathbb{R}^2$, and prove the exact systole formula and strict monotonicity along the hyperbolic deformation interval $[0, \alpha_m]$. In Section~\ref{sec:delaunay} we give a self-contained phase-plane construction of the smooth positive Schoen--Delaunay solution $u_m$ of exact minimal period $1$. In Section~\ref{sec:manifold} we construct the smooth atlas and metric family $g_{m,t}$ on $M_m = \mathrm{Sol}_{A_m} \times S^3$, verify $C^\infty$-path continuity and conformal equivalence, and compute all Christoffel symbols, Ricci eigenvalues, and the constant scalar curvature $R_{0,m}$. In Section~\ref{sec:volume} we establish the Riemannian Hausdorff volume identity $\mathrm{Vol}(M_m, g_{m,t}) = \mathrm{Vol}(M_m, g_m^{(0)}) \int_0^1 u_m(\theta)^3 \, d\theta$ via Haar measure uniqueness on the horizontal universal fibers. In Section~\ref{sec:nonisom} we prove coordinate-change covariance of the Ricci tensor, universal Ricci eigenvalue separation, Levi--Civita affine rigidity of the extremal $T^2$-fibers, and pairwise non-isometry, completing the proofs of Theorems~\ref{thm:connected} and~\ref{thm:infinite}. Section~\ref{sec:obstruction} proves Theorem~\ref{thm:obstruction}, and Section~\ref{sec:lean} summarizes the machine-checked Lean~4 formalization.
+
+\section{Hyperbolic Monodromy, Orthonormal Eigenlattice, and Systole Monotonicity}\label{sec:monodromy}
+
+Fix an integer $m \ge 1$ and define $A_m = \bigl(\begin{smallmatrix} m^2 + 1 & m \\ m & 1 \end{smallmatrix}\bigr)$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:monodromy}]
+Direct computation yields $\det(A_m) = (m^2 + 1) \cdot 1 - m \cdot m = 1$ and $\mathrm{tr}(A_m) = (m^2 + 1) + 1 = m^2 + 2$. Moreover,
+\[
+A_m - I_2 = \begin{pmatrix} m^2 & m \\ m & 0 \end{pmatrix}.
+\]
+Define the group homomorphism $\Phi : \mathbb{Z}^2 \to (\mathbb{Z}/m\mathbb{Z}) \times (\mathbb{Z}/m\mathbb{Z})$ by
+\[
+\Phi(v_0, v_1) = \bigl(v_1 \bmod m, \; (v_0 - m v_1) \bmod m\bigr).
+\]
+For any $(r, s) \in (\mathbb{Z}/m\mathbb{Z}) \times (\mathbb{Z}/m\mathbb{Z})$ represented by $\tilde{r}, \tilde{s} \in \mathbb{Z}$, we have $\Phi(\tilde{s} + m \tilde{r}, \tilde{r}) = (r, s)$, so $\Phi$ is surjective. We claim that $\ker \Phi = (A_m - I_2)\mathbb{Z}^2$. If $v = (A_m - I_2)(w_0, w_1) = (m^2 w_0 + m w_1, m w_0)$, then $v_1 = m w_0 \equiv 0 \pmod m$ and $v_0 - m v_1 = m w_1 \equiv 0 \pmod m$, so $v \in \ker \Phi$. Conversely, if $\Phi(v_0, v_1) = (0, 0)$, then $v_1 = m w_0$ and $v_0 - m v_1 = m w_1$ for some $w_0, w_1 \in \mathbb{Z}$, whence $v_0 = m^2 w_0 + m w_1$ and $(v_0, v_1) = (A_m - I_2)(w_0, w_1)$. By the first isomorphism theorem, $\mathbb{Z}^2 / (A_m - I_2)\mathbb{Z}^2 \cong (\mathbb{Z}/m\mathbb{Z})^2$, of cardinality $m^2$.
+\end{proof}
+
+Next consider $\varphi_m = (m + \sqrt{m^2 + 4})/2$. Since $m \ge 1$, we have $\sqrt{m^2 + 4} > 2$, so $\varphi_m > 1$ and $\lambda_m = 2 \log \varphi_m > 0$. Furthermore, $\varphi_m$ satisfies the quadratic identity $\varphi_m^2 = m \varphi_m + 1$, whence $e^{\lambda_m} = \varphi_m^2$ and $e^{-\lambda_m} = \varphi_m^{-2}$. Notice also that for $m = 1$, $\varphi_1 = (1 + \sqrt{5})/2 < 1.62$ satisfies $\varphi_1^2 < (17/16)^{16} \le e$, so $0 < \lambda_1 < 1$ and $5 \lambda_1^2 < 5 < 25 \pi^2$.
+
+Set $S_m = \sqrt{\varphi_m^2 + 1} > 0$ and define the linear map $L_m : \mathbb{R}^2 \to \mathbb{R}^2$ by
+\[
+L_m(u, v) = \left( \frac{u \varphi_m + v}{S_m}, \; \frac{u - v \varphi_m}{S_m} \right).
+\]
+Because $(u \varphi_m + v)^2 + (u - v \varphi_m)^2 = (\varphi_m^2 + 1)(u^2 + v^2) = S_m^2(u^2 + v^2)$, the map $L_m$ is an orthogonal linear involution of $\mathbb{R}^2$ ($L_m^{-1} = L_m$). Thus the image $\Lambda_m = L_m(\mathbb{Z}^2) \subset \mathbb{R}^2$ is a unimodular square lattice in $\mathbb{R}^2$ rotated so that the coordinate axes align with the orthogonal eigenvectors of $A_m$: writing $\ell_m(p, q) = L_m(p, q)$ for $(p, q) \in \mathbb{Z}^2$, every nonzero lattice vector satisfies $|\ell_m(p, q)|^2 = p^2 + q^2 \ge 1$.
+
+\begin{lemma}[Diagonal monodromy invariance of $\Lambda_m$]\label{lem:monodromy-inv}
+For every $m \ge 1$ and $(p, q) \in \mathbb{Z}^2$,
+\begin{align*}
+\mathrm{diag}\bigl(e^{\lambda_m}, e^{-\lambda_m}\bigr) \ell_m(p, q) &= \ell_m\bigl((m^2 + 1) p + m q, \; m p + q\bigr), \\
+\mathrm{diag}\bigl(e^{-\lambda_m}, e^{\lambda_m}\bigr) \ell_m(p, q) &= \ell_m\bigl(p - m q, \; -m p + (m^2 + 1) q\bigr).
+\end{align*}
+Consequently, $\mathrm{diag}(e^{k \lambda_m}, e^{-k \lambda_m})(\Lambda_m) = \Lambda_m$ for every $k \in \mathbb{Z}$.
+\end{lemma}
+
+\begin{proof}
+Using $e^{\lambda_m} = \varphi_m^2$ and $\varphi_m^2 = m \varphi_m + 1$ (so $\varphi_m^3 = (m^2 + 1)\varphi_m + m$), we compute
+\[
+\varphi_m^2 (p \varphi_m + q) = p\bigl((m^2 + 1)\varphi_m + m\bigr) + q(m \varphi_m + 1) = \bigl((m^2 + 1)p + m q\bigr)\varphi_m + (m p + q),
+\]
+and in the second coordinate, multiplying by $\varphi_m^2$,
+\[
+p - q \varphi_m = \varphi_m^2\Bigl(\bigl((m^2 + 1)p + m q\bigr) - (m p + q)\varphi_m\Bigr),
+\]
+since expanding the right-hand side via $\varphi_m^2 = m \varphi_m + 1$ and $\varphi_m^3 = (m^2 + 1)\varphi_m + m$ yields $p\bigl((m^2 + 1)(m\varphi_m + 1) - m((m^2 + 1)\varphi_m + m)\bigr) + q\bigl(m(m\varphi_m + 1) - ((m^2 + 1)\varphi_m + m)\bigr) = p - q\varphi_m$. Dividing by $S_m$ gives the first identity. Since $A_m^{-1} = \bigl(\begin{smallmatrix} 1 & -m \\ -m & m^2 + 1 \end{smallmatrix}\bigr)$, applying the first identity to $(p', q') = (p - m q, -m p + (m^2 + 1) q)$ yields the second, and induction on $k \in \mathbb{Z}$ gives the final assertion.
+\end{proof}
+
+For each real parameter $a \in \mathbb{R}$, consider the positive-definite quadratic form on $\Lambda_m$ given by
+\begin{equation}\label{eq:Qm}
+Q_m(a; p, q) = e^{2a} \ell_m(p, q)_1^2 + e^{-2a} \ell_m(p, q)_2^2 = \frac{e^{2a}(p \varphi_m + q)^2 + e^{-2a}(p - q \varphi_m)^2}{\varphi_m^2 + 1}.
+\end{equation}
+Define the calibrated deformation range and base shift
+\begin{equation}\label{eq:alphabeta}
+\alpha_m = \min\left( \frac{\lambda_m}{8}, \; \frac{1}{2} \log\bigl(1 + \varphi_m^{-1}\bigr) \right) > 0, \qquad
+\beta_m = \frac{\alpha_m}{\lambda_m} \in \left(0, \frac{1}{8}\right].
+\end{equation}
+
+\begin{lemma}[Exact systole and strict monotonicity]\label{lem:systole}
+Let $m \ge 1$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item The function $a \mapsto Q_m(a; 0, 1) = (e^{2a} + \varphi_m^2 e^{-2a}) / (\varphi_m^2 + 1)$ is strictly decreasing on $[0, \alpha_m]$.
+\item For every $a \in [0, \alpha_m]$ and every $(p, q) \in \mathbb{Z}^2 \setminus \{(0, 0)\}$, one has $Q_m(a; 0, 1) \le Q_m(a; p, q)$.
+\end{enumerate}
+In particular, the minimum $\min_{(p, q) \neq (0, 0)} Q_m(\alpha_m t; p, q) = Q_m(\alpha_m t; 0, 1)$ is a strictly decreasing function of $t \in [0, 1]$.
+\end{lemma}
+
+\begin{proof}
+(1) Let $0 \le a < b \le \alpha_m$. Factoring the numerator difference gives
+\[
+\bigl(e^{2a} + \varphi_m^2 e^{-2a}\bigr) - \bigl(e^{2b} + \varphi_m^2 e^{-2b}\bigr) = \bigl(e^{2b} - e^{2a}\bigr)\bigl(\varphi_m^2 e^{-2(a+b)} - 1\bigr).
+\]
+Here $e^{2b} - e^{2a} > 0$ since $a < b$, while $2(a + b) \le 4 \alpha_m \le \lambda_m / 2 < \lambda_m$ implies $\varphi_m^2 e^{-2(a+b)} = e^{\lambda_m - 2(a+b)} > 1$. Dividing by $\varphi_m^2 + 1 > 0$ yields $Q_m(b; 0, 1) < Q_m(a; 0, 1)$.
+
+(2) Fix $a \in [0, \alpha_m]$ and $(p, q) \in \mathbb{Z}^2 \setminus \{(0, 0)\}$. By (1), $e^{2a} + \varphi_m^2 e^{-2a} \le 1 + \varphi_m^2$, and in view of~\eqref{eq:Qm} we must show
+\[
+e^{2a}(p \varphi_m + q)^2 + e^{-2a}(p - q \varphi_m)^2 \ge e^{2a} + \varphi_m^2 e^{-2a}.
+\]
+We distinguish three exhaustive cases:
+\begin{itemize}[leftmargin=2em]
+\item \emph{Case 1: $p = 0$.} Then $q \neq 0$, so $q^2 \ge 1$ and the left-hand side equals $q^2(e^{2a} + \varphi_m^2 e^{-2a}) \ge e^{2a} + \varphi_m^2 e^{-2a}$.
+\item \emph{Case 2: $q = 0$.} Then $p \neq 0$, so $p^2 \ge 1$ and the left-hand side is $p^2(\varphi_m^2 e^{2a} + e^{-2a}) \ge \varphi_m^2 e^{2a} + e^{-2a}$. Subtracting the right-hand side yields $(\varphi_m^2 - 1)(e^{2a} - e^{-2a}) \ge 0$ because $\varphi_m > 1$ and $a \ge 0$.
+\item \emph{Case 3: $p \neq 0$ and $q \neq 0$.} Then $|p| \ge 1$ and $|q| \ge 1$. If $p$ and $q$ have the same sign ($p q > 0$), then $(p \varphi_m + q)^2 = (|p| \varphi_m + |q|)^2 \ge (\varphi_m + 1)^2 = \varphi_m^2 + 2 \varphi_m + 1$, and since $e^{2a} \ge 1$ we obtain
+\[
+e^{2a}(p \varphi_m + q)^2 + e^{-2a}(p - q \varphi_m)^2 \ge \varphi_m^2 + 2 \varphi_m + 1 > 1 + \varphi_m^2 \ge e^{2a} + \varphi_m^2 e^{-2a}.
+\]
+If $p$ and $q$ have opposite signs ($p q < 0$), then $(p - q \varphi_m)^2 = (|p| + |q| \varphi_m)^2 \ge (1 + \varphi_m)^2 = \varphi_m^2(1 + \varphi_m^{-1})^2$. By~\eqref{eq:alphabeta}, we have $2a \le 2 \alpha_m \le \log(1 + \varphi_m^{-1})$, so $e^{-2a} \ge (1 + \varphi_m^{-1})^{-1}$ and therefore
+\[
+e^{-2a}(p - q \varphi_m)^2 \ge \frac{(1 + \varphi_m)^2}{1 + \varphi_m^{-1}} = \varphi_m(1 + \varphi_m) = \varphi_m^2 + \varphi_m > \varphi_m^2 + 1 \ge e^{2a} + \varphi_m^2 e^{-2a},
+\]
+since $\varphi_m > 1$. Adding the nonnegative term $e^{2a}(p \varphi_m + q)^2$ concludes the proof.\qedhere
+\end{itemize}
+\end{proof}
+
+\section{Existence of a Unit-Period Schoen--Delaunay Conformal Factor}\label{sec:delaunay}
+
+In this section we prove a self-contained existence and regularity theorem for positive periodic solutions of exact minimal period $1$ to the autonomous six-dimensional Yamabe ordinary differential equation.
+
+\begin{proposition}[Unit-period Schoen--Delaunay solution]\label{prop:delaunay}
+For every constant $R \ge 25 \pi^2$, there exist a smooth function $u \in C^\infty(\mathbb{R})$ and real constants $u_-, u_+, E$ satisfying $0 < u_- < 1 < u_+ < 3/2$ and $E < 0$ such that, writing $V_R(s) = R(\frac{1}{3} s^3 - \frac{1}{2} s^2)$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item $-5 u''(\theta) + R u(\theta) = R u(\theta)^2$ for all $\theta \in \mathbb{R}$;
+\item $\frac{5}{2} u'(\theta)^2 + V_R(u(\theta)) = E$ for all $\theta \in \mathbb{R}$, with $E = V_R(u_-) = V_R(u_+)$;
+\item $u(\theta + 1) = u(\theta)$ and $u_- \le u(\theta) \le u_+$ for all $\theta \in \mathbb{R}$;
+\item $u(\theta) = u_-$ if and only if $\theta \in \frac{1}{2} + \mathbb{Z}$ (in particular, $u$ is nonconstant and has minimal period $1$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The potential $V_R(s) = R s^2(\frac{1}{3} s - \frac{1}{2})$ satisfies $V_R'(s) = R s(s - 1)$, $V_R(0) = V_R(3/2) = 0$, and $V_R(1) = -R/6 < 0$. It is strictly decreasing on $[0, 1]$ and strictly increasing on $[1, 3/2]$. Thus, for every right turning point $a \in (1, 3/2)$, we have $E(a) = V_R(a) \in (-R/6, 0)$, and by the intermediate value theorem there exists a unique left turning point $u_-(a) \in (0, 1)$ with $V_R(u_-(a)) = V_R(a)$. Dividing the cubic $V_R(a) - V_R(s)$ by $R/3$ yields the exact three-root factorization
+\[
+V_R(a) - V_R(s) = \frac{R}{3} (a - s)\bigl(s - u_-(a)\bigr)\bigl(s - u_0(a)\bigr),
+\]
+where the quadratic factor $Q_a(s) = s^2 + (a - 3/2)s + a(a - 3/2)$ satisfies $Q_a(0) = a(a - 3/2) < 0$, has discriminant $\Delta(a) = (a - 3/2)^2 - 4a(a - 3/2) = (3/2 - a)(3a + 3/2) > 0$, and has roots
+\[
+u_-(a) = \frac{3/2 - a + \sqrt{\Delta(a)}}{2} \in (0, 1), \qquad
+u_0(a) = \frac{3/2 - a - \sqrt{\Delta(a)}}{2} < 0.
+\]
+Both $u_-(a)$ and $u_0(a)$ depend continuously on $a \in (1, 3/2)$, and as $a \to (3/2)^-$ we have $u_-(a) \to 0^+$ and $u_0(a) \to 0^-$, whereas as $a \to 1^+$ we have $u_-(a) \to 1^-$ and $u_0(a) \to -1/2$.
+
+To desingularize the half-period integral simultaneously for all $a \in (1, 3/2)$, introduce the midpoint $c(a) = (a + u_-(a))/2$, the half-amplitude $A(a) = (a - u_-(a))/2 > 0$, and the trigonometric substitution $s = c(a) + A(a) \cos \psi$ for $\psi \in [0, \pi]$. Then $(a - s)(s - u_-(a)) = A(a)^2 \sin^2 \psi$ and $s - u_0(a) \ge u_-(a) - u_0(a) > 0$ on $[0, \pi]$, so the positive phase frequency
+\[
+\omega_a(s) = \sqrt{\frac{2R}{15} \bigl(s - u_0(a)\bigr)} > 0
+\]
+is smooth on $(u_0(a), \infty)$ and the full period function takes the nonsingular integral form
+\[
+T(a) = 2 \int_0^\pi \frac{d\psi}{\omega_a\bigl(c(a) + A(a) \cos \psi\bigr)} = \sqrt{\frac{30}{R}} \int_0^\pi \frac{d\psi}{\sqrt{c(a) + A(a) \cos \psi - u_0(a)}}.
+\]
+
+\emph{Step 1 (Continuity and boundary limits of $T(a)$).} On any compact subinterval $[a_1, a_2] \subset (1, 3/2)$, the quantity $c(a) + A(a) \cos \psi - u_0(a) \ge u_-(a) - u_0(a)$ has a uniform positive lower bound, so the integrand is jointly continuous on $[a_1, a_2] \times [0, \pi]$ and $T$ is continuous on $(1, 3/2)$.
+
+Near $a = 1$, fix $a_1 = 11/10 \in (1, 3/2)$. Evaluating $\sqrt{\Delta(a_1)}$ yields
+\[
+u_-(a_1) - u_0(a_1) = \sqrt{(3/2 - 11/10)(33/10 + 3/2)} = \sqrt{48/25} > 6/5,
+\]
+so at $a = a_1$ we have $s - u_0(a_1) \ge u_-(a_1) - u_0(a_1) > 6/5$ for all $s \in [u_-(a_1), a_1]$. Using $R \ge 25 \pi^2$, this gives the explicit strict inequality
+\[
+T(11/10) = \sqrt{\frac{30}{R}} \int_0^\pi \frac{d\psi}{\sqrt{c(a_1) + A(a_1) \cos \psi - u_0(a_1)}} < \sqrt{\frac{30}{25 \pi^2}} \cdot \frac{\pi}{\sqrt{6/5}} = 1.
+\]
+(In fact $\lim_{a \to 1^+} T(a) = 2 \pi \sqrt{5/R} \le 2/5 < 1$, and evaluating directly at $a_1 = 11/10$ already gives $T(11/10) < 1$.)
+
+Near $a = 3/2$, let $\delta = 3/2 - a \in (0, 1/2)$ and set $\eta(\delta) = \sqrt{\delta(6 - 3\delta)} = u_-(a) - u_0(a)$, so $\eta(\delta) \to 0^+$ as $\delta \to 0^+$ while $A(a) = (a - u_-(a))/2 < 3/4$. For any integer $K \ge 1$, choose $\delta \in (0, 2/5)$ small enough that $\eta(\delta) \le \frac{1}{2} 2^{-2K}$. On each dyadic subinterval $[\pi - 2^{-j}, \pi - 2^{-j-1}] \subset [0, \pi]$ ($0 \le j \le K - 1$), we have $1 + \cos \psi = 2 \sin^2((\pi - \psi)/2) \le \frac{1}{2}(\pi - \psi)^2 \le \frac{1}{2} 2^{-2j}$, whence
+\[
+c(a) + A(a) \cos \psi - u_0(a) = \bigl(u_-(a) - u_0(a)\bigr) + A(a)(1 + \cos \psi) \le \eta(\delta) + \frac{1}{2} 2^{-2j} \le 2^{-2j}.
+\]
+Summing the nonnegative integrand over the $K$ pairwise disjoint subintervals $[\pi - 2^{-j}, \pi - 2^{-j-1}]$ of lengths $2^{-j-1}$ yields
+\[
+T(a) \ge \sqrt{\frac{30}{R}} \sum_{j=0}^{K-1} \int_{\pi - 2^{-j}}^{\pi - 2^{-j-1}} \frac{d\psi}{2^{-j}} = \frac{K}{2} \sqrt{\frac{30}{R}}.
+\]
+Choosing $K > 2 \sqrt{R/30}$ and $a_2 \in (11/10, 3/2)$ sufficiently close to $3/2$ gives $T(a_2) > 1$. By the intermediate value theorem, there exists $a_* \in (11/10, a_2) \subset (1, 3/2)$ with $T(a_*) = 1$. Set $u_+ = a_*$, $u_- = u_-(a_*)$, $u_0 = u_0(a_*)$, $c_* = c(a_*)$, $A_* = A(a_*)$, and $E = V_R(a_*) = V_R(u_-) < 0$.
+
+\emph{Step 2 (Angle-variable inversion and global $C^\infty$ regularity).} Define $\Theta : \mathbb{R} \to \mathbb{R}$ by
+\[
+\Theta(\psi) = \int_0^\psi \frac{d\sigma}{\omega_{a_*}(c_* + A_* \cos \sigma)}.
+\]
+Since $c_* + A_* \cos \sigma - u_0 \ge u_- - u_0 > 0$ for all $\sigma \in \mathbb{R}$, the integrand $\rho(\sigma) = 1 / \omega_{a_*}(c_* + A_* \cos \sigma)$ is $C^\infty$, strictly positive, even, and $2\pi$-periodic, with $\int_0^\pi \rho(\sigma) \, d\sigma = T(a_*)/2 = 1/2$ and $\int_0^{2\pi} \rho(\sigma) \, d\sigma = 1$. Hence $\Theta \in C^\infty(\mathbb{R})$ is strictly increasing with $\Theta'(\psi) = \rho(\psi) \ge \rho_{\min} > 0$, maps $\mathbb{R}$ onto $\mathbb{R}$, and obeys $\Theta(0) = 0$, $\Theta(\pi) = 1/2$, and $\Theta(\psi + 2\pi) = \Theta(\psi) + 1$ for all $\psi \in \mathbb{R}$. Its global inverse $\Psi = \Theta^{-1} : \mathbb{R} \to \mathbb{R}$ satisfies $\Psi(0) = 0$, $\Psi(1/2) = \pi$, $\Psi(\theta + 1) = \Psi(\theta) + 2\pi$, and the autonomous first-order differential equation
+\[
+\Psi'(\theta) = \omega_{a_*}\bigl(c_* + A_* \cos \Psi(\theta)\bigr) \qquad (\theta \in \mathbb{R}).
+\]
+By the inverse function theorem and bootstrap induction on $k \in \mathbb{N}$ using $\Psi' = (\omega_{a_*} \circ (c_* + A_* \cos)) \circ \Psi$, the function $\Psi$ belongs to $C^\infty(\mathbb{R})$. Therefore
+\[
+u(\theta) = c_* + A_* \cos \Psi(\theta)
+\]
+is $C^\infty$ on $\mathbb{R}$, satisfies $u(\theta + 1) = c_* + A_* \cos(\Psi(\theta) + 2\pi) = u(\theta)$, and takes values in $[c_* - A_*, c_* + A_*] = [u_-, u_+]$.
+
+\emph{Step 3 (Hamiltonian, second-order equation, and unique minimum modulo $\mathbb{Z}$).} Differentiating $u$ gives $u'(\theta) = -A_* \sin(\Psi(\theta)) \, \omega_{a_*}(u(\theta))$, whence
+\begin{align*}
+\frac{5}{2} u'(\theta)^2
+&= \frac{5}{2} A_*^2 \sin^2\bigl(\Psi(\theta)\bigr) \cdot \frac{2R}{15}\bigl(u(\theta) - u_0\bigr) \\
+&= \frac{R}{3}\bigl(u_+ - u(\theta)\bigr)\bigl(u(\theta) - u_-\bigr)\bigl(u(\theta) - u_0\bigr) = E - V_R\bigl(u(\theta)\bigr),
+\end{align*}
+proving (2). Differentiating $u'(\theta)$ once more using $\Psi' = \omega_{a_*}(u)$, $\omega_{a_*}^2 = \frac{2R}{15}(u - u_0)$, and $2 \omega_{a_*} \omega_{a_*}' = \frac{2R}{15}$ yields
+\begin{align*}
+u''(\theta)
+&= -A_* \cos\bigl(\Psi(\theta)\bigr) \, \omega_{a_*}(u)^2 - A_*^2 \sin^2\bigl(\Psi(\theta)\bigr) \, \omega_{a_*}(u) \omega_{a_*}'(u) \\
+&= \frac{R}{15}\Bigl(-2(u - c_*)(u - u_0) - \bigl(A_*^2 - (u - c_*)^2\bigr)\Bigr).
+\end{align*}
+Expanding and substituting $2 c_* + u_0 = u_+ + u_- + u_0 = 3/2$ and $c_*^2 - A_*^2 + 2 c_* u_0 = u_+ u_- + (u_+ + u_-) u_0 = 0$ (from Vieta's relations for $\frac{1}{3} s^3 - \frac{1}{2} s^2 - E/R$), we obtain
+\[
+u''(\theta) = \frac{R}{15}\bigl(-3 u(\theta)^2 + 3 u(\theta)\bigr) = \frac{R}{5}\bigl(u(\theta) - u(\theta)^2\bigr),
+\]
+so $-5 u''(\theta) + R u(\theta) = R u(\theta)^2$ identically on $\mathbb{R}$, proving (1). Finally, since $A_* > 0$, we have $u(\theta) = u_- = c_* - A_*$ if and only if $\cos \Psi(\theta) = -1$, which holds if and only if $\Psi(\theta) = \pi + 2 \pi k = \Psi(1/2 + k)$ for some $k \in \mathbb{Z}$; by strict monotonicity of $\Psi$, this is equivalent to $\theta = 1/2 + k$ for some $k \in \mathbb{Z}$, proving (4).
+\end{proof}
+
+\section{The Smooth Six-Manifolds \texorpdfstring{$M_m$}{M\_m}, the Conformal Family, and Curvature}\label{sec:manifold}
+
+\subsection{Atlas and topological properties of \texorpdfstring{$M_m = \mathrm{Sol}_{A_m} \times S^3$}{M\_m = Sol\_\{A\_m\} x S\^{}3}}\label{subsec:atlas}
+
+Fix an integer $m \ge 1$ and recall $\lambda_m = 2 \log \varphi_m > 0$ and the orthonormal lattice vectors $\ell_m(p, q) \in \Lambda_m$ from Section~\ref{sec:monodromy}. Define the group action of $\Gamma_m = \mathbb{Z} \times \mathbb{Z}^2$ (with semidirect multiplication $(k_1, v_1) \cdot (k_2, v_2) = (k_1 + k_2, v_1 + A_m^{k_1} v_2)$) on $\mathbb{R}^3$ by
+\[
+\gamma_{k,p,q}(\theta, x_1, x_2) = \bigl(\theta + k, \; e^{k \lambda_m} x_1 + \ell_m(p, q)_1, \; e^{-k \lambda_m} x_2 + \ell_m(p, q)_2\bigr).
+\]
+By Lemma~\ref{lem:monodromy-inv}, this defines a smooth, free, properly discontinuous left group action on $\mathbb{R}^3$. Specifically, suppose $\gamma_{k,p,q}(\theta, x_1, x_2) = (\theta', x_1', x_2')$ with $|\theta - \theta'| < 1$ and $(x_1 - x_1')^2 + (x_2 - x_2')^2 < 1$. Then $|k| = |\theta' - \theta| < 1$ forces $k = 0$, and then $|\ell_m(p, q)|^2 = (x_1' - x_1)^2 + (x_2' - x_2)^2 < 1$ forces $(p, q) = (0, 0)$ because every nonzero element of $\Lambda_m$ has squared Euclidean norm $p^2 + q^2 \ge 1$.
+
+Consequently, on every cylindrical neighborhood
+\[
+B_{\mathrm{Sol}}(b, \rho) = \bigl\{ (\theta, x_1, x_2) \in \mathbb{R}^3 : |\theta - b_0| < \rho, \; (x_1 - b_1)^2 + (x_2 - b_2)^2 < \rho^2 \bigr\}
+\]
+with $0 < \rho \le 1/2$, the quotient projection $\pi_m : \mathbb{R}^3 \to \mathrm{Sol}_{A_m} = \Gamma_m \backslash \mathbb{R}^3$ is injective and is an open quotient map. For $\mathrm{Sol}_{A_m}$ we verify:
+\begin{itemize}[leftmargin=2em]
+\item \emph{Connectedness and compactness:} $\mathrm{Sol}_{A_m} = \pi_m(\mathbb{R}^3)$ is connected as the continuous image of $\mathbb{R}^3$, and every $(\theta, x_1, x_2) \in \mathbb{R}^3$ is $\Gamma_m$-equivalent (first shifting $\theta$ by $-\lfloor \theta \rfloor$ into $[0, 1)$, then shifting $(x_1, x_2)$ by an element of $\Lambda_m = L_m(\mathbb{Z}^2)$ into $L_m([0, 1]^2)$) to a point of the compact box $[0, 1] \times [-S_m, S_m]^2$, so $\mathrm{Sol}_{A_m}$ is compact.
+\item \emph{Hausdorff, regular, and second-countable topology:} if $\pi_m(x) \neq \pi_m(y)$, the lattice gap yields $\varepsilon \in (0, 1/2)$ such that $\pi_m(B_{\mathrm{Sol}}(x, \varepsilon))$ and $\pi_m(B_{\mathrm{Sol}}(y, \varepsilon))$ are disjoint open neighborhoods (indeed, if $k = 0$ and $(p, q) \neq (0, 0)$ the horizontal Euclidean distance is at least $1$, while the finitely many $(p, q)$ near $(x_1 - y_1, x_2 - y_2)$ have strictly positive distance since $x \notin \Gamma_m \cdot y$). Thus $\mathrm{Sol}_{A_m}$ is compact Hausdorff (hence normal and $T_3$) and second-countable as the image of second-countable $\mathbb{R}^3$ under an open map.
+\end{itemize}
+
+Combine $\mathrm{Sol}_{A_m}$ with the unit three-sphere $S^3 = \{w \in \mathbb{R}^4 : w_0^2 + w_1^2 + w_2^2 + w_3^2 = 1\}$, which is compact, connected, second-countable, and Hausdorff, and covered by the two stereographic charts $\sigma_\pm : S^3 \setminus \{(0, 0, 0, \mp 1)\} \to \mathbb{R}^3$,
+\[
+\sigma_\pm(w)_j = \frac{w_j}{1 \pm w_3} \quad (j \in \{0, 1, 2\}), \qquad
+\sigma_\pm^{-1}(y) = \left( \frac{2 y}{1 + |y|^2}, \; \pm \frac{1 - |y|^2}{1 + |y|^2} \right),
+\]
+whose transition map on $\mathbb{R}^3 \setminus \{0\}$ is the inversion $\iota(y) = y / |y|^2$. On the product six-manifold $M_m = \mathrm{Sol}_{A_m} \times S^3$, the product charts $\chi_{b,\pm} : \pi_m(B_{\mathrm{Sol}}(b, 1/2)) \times \mathrm{dom}(\sigma_\pm) \to B_{\mathrm{Sol}}(b, 1/2) \times \mathbb{R}^3 \subset \mathbb{R}^6$ form a $C^\infty$ atlas: on any chart overlap, the transition map is locally of the form
+\[
+(\theta, x_1, x_2, y) \longmapsto \bigl(\theta + k, \; e^{k \lambda_m} x_1 + \ell_m(p, q)_1, \; e^{-k \lambda_m} x_2 + \ell_m(p, q)_2, \; \widetilde{\iota}(y)\bigr)
+\]
+for a locally constant $(k, p, q) \in \mathbb{Z}^3$ and $\widetilde{\iota} \in \{\mathrm{id}, \iota\}$, which is $C^\infty$. Hence $M_m$ is a compact, connected, second-countable, Hausdorff and regular smooth six-manifold.
+
+\subsection{The conformal family \texorpdfstring{$g_{m,t}$}{g\_\{m,t\}} and \texorpdfstring{$C^\infty$}{C\^{}infty}-path continuity}\label{subsec:family}
+
+Recall $R_{0,m} = \max(25 \pi^2, 5 \lambda_m^2) \ge 25 \pi^2$ and $r_m^2 = 6 / (R_{0,m} + 2 \lambda_m^2) > 0$. For any smooth positive $1$-periodic function $w : \mathbb{R} \to (0, \infty)$, consider in each atlas chart $\chi_{b,\pm}$ with coordinates $z = (z_0, z_1, z_2, z_3, z_4, z_5) = (\theta, x_1, x_2, y_1, y_2, y_3) \in \mathbb{R}^6$ the diagonal Riemannian metric
+\begin{equation}\label{eq:gmw}
+g_m[w](z) = w(z_0) \, \mathrm{diag}\!\left( 1, \; e^{-2 \lambda_m z_0}, \; e^{2 \lambda_m z_0}, \; \frac{4 r_m^2}{(1 + |y|^2)^2}, \; \frac{4 r_m^2}{(1 + |y|^2)^2}, \; \frac{4 r_m^2}{(1 + |y|^2)^2} \right),
+\end{equation}
+where $|y|^2 = z_3^2 + z_4^2 + z_5^2$. Under each chart transition map sending $(\theta, x_1, x_2, y)$ to $(\theta + k, e^{k \lambda_m} x_1 + v_1, e^{-k \lambda_m} x_2 + v_2, \widetilde{\iota}(y))$, we have $w(\theta + k) = w(\theta)$ by $1$-periodicity, while $e^{-2\lambda_m(\theta + k)} (e^{k \lambda_m} dx_1)^2 = e^{-2\lambda_m \theta} dx_1^2$ and $e^{2\lambda_m(\theta + k)} (e^{-k \lambda_m} dx_2)^2 = e^{2\lambda_m \theta} dx_2^2$, and for inversion $\iota(y) = y / |y|^2$ on $\mathbb{R}^3 \setminus \{0\}$,
+\[
+|d\iota_y(\eta)|^2 = \frac{|\eta|^2}{|y|^4}, \qquad
+\frac{4 r_m^2}{(1 + |\iota(y)|^2)^2} |d\iota_y(\eta)|^2 = \frac{4 r_m^2}{(1 + |y|^{-2})^2 |y|^4} |\eta|^2 = \frac{4 r_m^2}{(1 + |y|^2)^2} |\eta|^2.
+\]
+Thus the local expressions~\eqref{eq:gmw} agree on all chart overlaps and assemble into a globally well-defined smooth Riemannian metric $g_m[w]$ on $M_m$ whose pullback to every preferred chart coincides with the diagonal matrix~\eqref{eq:gmw} on the entire chart target.
+
+Applying Proposition~\ref{prop:delaunay} with $R = R_{0,m} \ge 25 \pi^2$ yields a smooth positive $1$-periodic function $u_m \in C^\infty(\mathbb{R})$ with constants $0 < u_{-,m} < 1 < u_{+,m} < 3/2$ and $E_m < 0$. We set $g_m^{(0)} = g_m[1]$ and, for each $t \in [0, 1]$, define
+\[
+w_{m,t}(\theta) = u_m\bigl(\theta + 1/2 + \beta_m t\bigr), \qquad g_{m,t} = g_m[w_{m,t}].
+\]
+Because $\theta \bmod 1$ descends to a well-defined smooth map $M_m \to \mathbb{R}/\mathbb{Z}$ and $w_{m,t}$ is $1$-periodic, smooth, and strictly positive, each function $\widetilde{w}_{m,t}(p) = w_{m,t}(\theta(p))$ belongs to $C^\infty(M_m)$ with $\widetilde{w}_{m,t}(p) > 0$ and satisfies $g_{m,t} = \widetilde{w}_{m,t} g_m^{(0)}$. Hence for all $s, t \in [0, 1]$, the smooth positive ratio $u_{s,t} = \widetilde{w}_{m,t} / \widetilde{w}_{m,s} \in C^\infty(M_m)$ obeys $g_{m,t} = u_{s,t} g_{m,s}$, establishing conformal equivalence across the family.
+
+Moreover, in any chart $\chi_{b,\pm}$, the map $(t, z) \mapsto g_{m,t,ij}(z) = \delta_{ij} u_m(z_0 + 1/2 + \beta_m t) D_{m,i}(z)$ (where $D_{m,i}(z)$ denotes the $i$-th diagonal entry of $g_m^{(0)}(z)$) extends to a $C^\infty$ function on all of $\mathbb{R} \times \mathbb{R}^6$. Therefore, for every $k \in \mathbb{N}$ and $i, j \in \{0, \ldots, 5\}$, the $k$-th spatial Fr\'echet derivative $D_z^k g_{m,t,ij}(z)$ is jointly continuous on $[0, 1] \times \mathrm{target}(\chi_{b,\pm})$, proving that $t \mapsto g_{m,t}$ is continuous in the $C^\infty$ topology.
+
+\subsection{Christoffel symbols, Ricci tensor, and constant scalar curvature}\label{subsec:curvature}
+
+We adopt the standard coordinate formulas for a smooth metric $g_{ij}(z)$ with inverse $g^{ab}(z)$:
+\[
+\Gamma_{ij}^a = \frac{1}{2} \sum_b g^{ab}\bigl(\partial_i g_{jb} + \partial_j g_{ib} - \partial_b g_{ij}\bigr), \qquad
+R^a{}_{ijk} = \partial_i \Gamma_{jk}^a - \partial_j \Gamma_{ik}^a + \sum_b \bigl(\Gamma_{ib}^a \Gamma_{jk}^b - \Gamma_{jb}^a \Gamma_{ik}^b\bigr),
+\]
+with Ricci contraction $\mathrm{Ric}_{jk} = \sum_a R^a{}_{ajk}$ and scalar curvature $R_g = \sum_{i,j} g^{ij} \mathrm{Ric}_{ij}$ (positive on round spheres).
+
+\begin{lemma}[Christoffel symbols and Ricci tensor of {$g_m[w]$}]\label{lem:christoffel-ricci}
+Let $w \in C^\infty(\mathbb{R})$ be strictly positive and set $\sigma(z_0) = w'(z_0) / (2 w(z_0))$ and $\rho(y) = 1 + |y|^2$, where $y = (z_3, z_4, z_5)$ and $D_{m,i}(z)$ is the $i$-th diagonal weight of $g_m^{(0)}(z)$. For the diagonal metric $g = g_m[w]$ on $\mathbb{R}^6$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item The nonzero Christoffel symbols $\Gamma_{ij}^a$ (with $\Gamma_{ij}^a = \Gamma_{ji}^a$) are given by:
+\begin{itemize}[leftmargin=1.6em]
+\item $\Gamma_{00}^0 = \sigma$, and for $i \in \{1, \ldots, 5\}$, $\Gamma_{ii}^0 = -\mu_i D_{m,i}$ and $\Gamma_{0i}^i = \Gamma_{i0}^i = \mu_i$, where $\mu_1 = \sigma - \lambda_m$, $\mu_2 = \sigma + \lambda_m$, and $\mu_3 = \mu_4 = \mu_5 = \sigma$;
+\item for spherical indices $a, i, j \in \{3, 4, 5\}$ (with $y_a = z_a$), $\Gamma_{aa}^a = -2 y_a / \rho$, $\Gamma_{aj}^a = \Gamma_{ja}^a = -2 y_j / \rho$ for $j \neq a$, and $\Gamma_{ii}^a = +2 y_a / \rho$ for $i \neq a$;
+\item all remaining components among the $6^3 = 216$ symbols vanish.
+\end{itemize}
+\item The Ricci tensor of $g = g_m[w]$ is diagonal ($\mathrm{Ric}_{jk} = 0$ for $j \neq k$), with diagonal components
+\begin{align*}
+\mathrm{Ric}_{00} &= -2 \lambda_m^2 - \frac{5}{2} \left( \frac{w''}{w} - \frac{(w')^2}{w^2} \right), \\
+\mathrm{Ric}_{11} &= \left( -\frac{1}{2} \frac{w''}{w} - \frac{1}{2} \frac{(w')^2}{w^2} + 2 \lambda_m \frac{w'}{w} \right) D_{m,1}, \\
+\mathrm{Ric}_{22} &= \left( -\frac{1}{2} \frac{w''}{w} - \frac{1}{2} \frac{(w')^2}{w^2} - 2 \lambda_m \frac{w'}{w} \right) D_{m,2}, \\
+\mathrm{Ric}_{\alpha\alpha} &= \left( \frac{2}{r_m^2} - \frac{1}{2} \frac{w''}{w} - \frac{1}{2} \frac{(w')^2}{w^2} \right) D_{m,\alpha} \qquad (\alpha \in \{3, 4, 5\}).
+\end{align*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (1) follows immediately from $\Gamma_{ij}^a = \frac{1}{2} g_{aa}^{-1}(\delta_{ja} \partial_i g_{aa} + \delta_{ia} \partial_j g_{aa} - \delta_{ij} \partial_a g_{ii})$ together with $\partial_0 \log(w D_{m,i}) = 2 \mu_i$ and $\partial_\beta \log(w D_{m,\alpha}) = -4 y_\beta / \rho$ for $\alpha, \beta \in \{3, 4, 5\}$. Notice that unimodularity gives the trace relation $\sum_{i=1}^5 \mu_i = 5 \sigma$.
+
+For part (2), note that $\sigma' = \frac{1}{2}(w''/w - (w')^2/w^2) = \frac{1}{2} w''/w - 2 \sigma^2$. Computing $\mathrm{Ric}_{00} = \sum_{a=1}^5 R^a{}_{a00}$ gives
+\[
+\mathrm{Ric}_{00} = \sum_{a=1}^5 \bigl(-\mu_a' + \mu_a(\sigma - \mu_a)\bigr) = -5 \sigma' + 5 \sigma^2 - \bigl((\sigma - \lambda_m)^2 + (\sigma + \lambda_m)^2 + 3 \sigma^2\bigr) = -5 \sigma' - 2 \lambda_m^2,
+\]
+which equals $-2 \lambda_m^2 - \frac{5}{2}(w''/w - (w')^2/w^2)$. For $j \in \{1, 2\}$, only $z_0$-derivatives enter, and using $\partial_0 D_{m,j} = 2(\mu_j - \sigma) D_{m,j}$ and $\sum_{a=0}^5 \Gamma_{a0}^a = 6 \sigma$ we obtain
+\begin{align*}
+\mathrm{Ric}_{jj}
+&= \partial_0 \Gamma_{jj}^0 + \Gamma_{jj}^0 \left(\sum_{a \neq j} \Gamma_{a0}^a - \Gamma_{j0}^j\right) \\
+&= \bigl(-\mu_j' - 2 \mu_j(\mu_j - \sigma) - \mu_j(6 \sigma - 2 \mu_j)\bigr) D_{m,j} = -(\sigma' + 4 \sigma \mu_j) D_{m,j}.
+\end{align*}
+Since $\sigma' + 4 \sigma^2 = \frac{1}{2}(w''/w + (w')^2/w^2)$ and $\mu_1 = \sigma - \lambda_m$, $\mu_2 = \sigma + \lambda_m$, this yields $\mathrm{Ric}_{11}$ and $\mathrm{Ric}_{22}$. Similarly, for $\alpha \in \{3, 4, 5\}$, the $z_0$-contribution is $-(\sigma' + 4 \sigma^2) D_{m,\alpha}$, while the pure $S^3$-contribution in stereographic coordinates (with conformal factor $f(y) = 4 r_m^2 / \rho^2$ in dimension $d = 3$) equals
+\[
+\mathrm{Ric}^{(S^3)}_{\alpha\alpha} = \frac{8}{\rho^2} = \frac{2}{r_m^2} \cdot \frac{4 r_m^2}{\rho^2} = \frac{2}{r_m^2} D_{m,\alpha},
+\]
+and all mixed $(0, \alpha)$ and off-diagonal $(\alpha, \beta)$ terms cancel identically because $\mu_3 = \mu_4 = \mu_5 = \sigma$ is independent of $y$ and $D_{m,\alpha}$ is independent of $z_0$: explicitly, for $j = 0$ and $k = \alpha$, $\sum_a R^a{}_{a0\alpha} = \sum_{a \in \{3,4,5\} \setminus \{\alpha\}} (\partial_a \Gamma_{0\alpha}^a - \partial_0 \Gamma_{a\alpha}^a + \sum_b \Gamma_{ab}^a \Gamma_{0\alpha}^b - \sum_b \Gamma_{0b}^a \Gamma_{a\alpha}^b) = 0$ since $\partial_0 \Gamma_{a\alpha}^a = 0$ and $\Gamma_{0\alpha}^\alpha = \sigma = \Gamma_{0a}^a$; for $j \in \{1, 2\}$ and $k \neq j$, every term vanishes; and for $\alpha \neq \beta$ in $\{3, 4, 5\}$, both the standard stereographic Ricci tensor and the warped contribution vanish since $\Gamma_{\alpha\beta}^0 = 0$.
+\end{proof}
+
+\begin{proposition}[Ricci eigenvalues and constant positive scalar curvature of $g_{m,t}$]\label{prop:scalar}
+For every $m \ge 1$, $t \in [0, 1]$, and $p \in M_m$, let $\theta = z_0 + 1/2 + \beta_m t$, $u = u_m(\theta)$, $u' = u_m'(\theta)$, and recall $E_m = \frac{5}{2} (u')^2 + R_{0,m}(\frac{1}{3} u^3 - \frac{1}{2} u^2) < 0$. Define
+\begin{align*}
+\mu_{m,0}(u) &= \frac{R_{0,m}}{6} - \frac{2 \lambda_m^2}{u} + \frac{E_m}{u^3}, \qquad
+\mu_{m,T^2}(u) = \frac{R_{0,m}}{6} - \frac{R_{0,m}}{5 u} - \frac{E_m}{5 u^3}, \\
+\mu_{m,S^3}(u) &= \frac{R_{0,m}}{6} + \frac{2 r_m^{-2} - R_{0,m}/5}{u} - \frac{E_m}{5 u^3}.
+\end{align*}
+Then in the preferred coordinate chart at $p$, the Ricci tensor of $g_{m,t}$ is diagonal and satisfies $\mathrm{Ric}_{00} = \mu_{m,0}(u) g_{00}$, $\mathrm{Ric}_{11} = (\mu_{m,T^2}(u) + 2 \lambda_m u' / u^2) g_{11}$, $\mathrm{Ric}_{22} = (\mu_{m,T^2}(u) - 2 \lambda_m u' / u^2) g_{22}$, and $\mathrm{Ric}_{\alpha\alpha} = \mu_{m,S^3}(u) g_{\alpha\alpha}$ for $\alpha \in \{3, 4, 5\}$. In particular,
+\[
+R_{g_{m,t}}(p) = R_{0,m} > 0
+\]
+identically for all $t \in [0, 1]$ and $p \in M_m$, with $R_{0,1} = 25 \pi^2$.
+\end{proposition}
+
+\begin{proof}
+Substituting $w(z_0) = u_m(z_0 + 1/2 + \beta_m t)$, $u'' = \frac{1}{5} R_{0,m}(u - u^2)$, and $(u')^2 = \frac{2}{5} E_m - \frac{2}{15} R_{0,m} u^3 + \frac{1}{5} R_{0,m} u^2$ from Proposition~\ref{prop:delaunay} into Lemma~\ref{lem:christoffel-ricci}(2), and dividing by $g_{ii} = u D_{m,i}$, yields
+\[
+\frac{u''}{u} - \frac{(u')^2}{u^2} = -\frac{2 E_m}{5 u^2} - \frac{R_{0,m}}{15} u, \qquad
+\frac{u''}{u} + \frac{(u')^2}{u^2} = \frac{2 E_m}{5 u^2} + \frac{2 R_{0,m}}{5} - \frac{R_{0,m}}{3} u,
+\]
+which immediately give the formulas for $\mathrm{Ric}_{ii} / g_{ii}$ ($0 \le i \le 5$). Taking the trace and noting that the opposite drift terms $\pm 2 \lambda_m u' / u^2$ cancel while $6 r_m^{-2} - 2 \lambda_m^2 = R_{0,m}$, we obtain
+\begin{align*}
+R_{g_{m,t}}(p)
+&= \mu_{m,0}(u) + 2 \mu_{m,T^2}(u) + 3 \mu_{m,S^3}(u) \\
+&= 6 \cdot \frac{R_{0,m}}{6} + \frac{6 r_m^{-2} - 2 \lambda_m^2 - R_{0,m}}{u} + \frac{(1 - \frac{2}{5} - \frac{3}{5}) E_m}{u^3} = R_{0,m}.
+\end{align*}
+For $m = 1$, $\lambda_1 < 1$ implies $5 \lambda_1^2 < 5 < 25 \pi^2$, so $R_{0,1} = \max(25 \pi^2, 5 \lambda_1^2) = 25 \pi^2$.
+\end{proof}
+
+\section{Exact Volume Formula and Volume Invariance}\label{sec:volume}
+
+For any smooth Riemannian metric $g$ on $M_m$, let $d_g : M_m \times M_m \to [0, \infty]$ denote the Riemannian length distance (the infimum of $\int_0^1 |c'(\tau)|_g \, d\tau$ over $C^1$ curves $c : [0, 1] \to M_m$ joining the endpoints), and let $\mu_g = \mathcal{H}^6_{d_g}$ be the six-dimensional Borel Hausdorff measure on $(M_m, d_g)$, so that $\mathrm{Vol}(M_m, g) = \mu_g(M_m) \in [0, \infty]$. To keep the argument (and its formalization) completely direct from the Hausdorff measure definition without invoking external area-formula machinery, we establish the exact volume identity by combining local metric comparison with Haar measure uniqueness on the horizontal universal fibers.
+
+\begin{lemma}[Local Lipschitz scaling of $\mu_g$]\label{lem:lipschitz}
+Let $g_1, g_2$ be smooth Riemannian metrics on $M_m$, let $U \subset M_m$ be open, let $f : M_m \to M_m$ be a map, and let $c \ge 0$ and $r > 0$. If $d_{g_2}(f(p), f(q)) \le c \, d_{g_1}(p, q)$ whenever $p, q \in U$ satisfy $d_{g_1}(p, q) \le r$, then $\mu_{g_2}(f(U)) \le c^6 \mu_{g_1}(U)$.
+\end{lemma}
+
+\begin{proof}
+For any $\delta \in (0, r]$ and any countable cover $U \subset \bigcup_{k=0}^\infty S_k$ with $\mathrm{diam}_{g_1}(S_k) \le \delta$, the sets $S_k' = f(S_k \cap U)$ cover $f(U)$ and satisfy $\mathrm{diam}_{g_2}(S_k') \le c \, \mathrm{diam}_{g_1}(S_k) \le c \delta$ since any $p, q \in S_k \cap U$ have $d_{g_1}(p, q) \le \mathrm{diam}_{g_1}(S_k) \le \delta \le r$. Raising to the sixth power, summing over $k$, taking the infimum over covers, and letting $\delta \to 0^+$ yields $\mu_{g_2}(f(U)) \le c^6 \mu_{g_1}(U)$.
+\end{proof}
+
+\begin{lemma}[Positivity, finiteness, and null slices]\label{lem:vol-pos}
+For every smooth Riemannian metric $g$ on $M_m$, one has $\mu_g(M_m) < \infty$ and $\mu_g(\Sigma_\theta) = 0$ for every horizontal slice $\Sigma_\theta = \{\pi_m(\theta, x_1, x_2) : (x_1, x_2) \in \mathbb{R}^2\} \times S^3$. Moreover, $0 < \mu_{g_m^{(0)}}(M_m) < \infty$.
+\end{lemma}
+
+\begin{proof}
+Around each $p \in M_m$, the inverse chart $\chi_p^{-1}$ is Lipschitz from a small Euclidean closed ball $\overline{B}(x_p, \rho_p) \subset \mathbb{R}^6$ into $(M_m, d_g)$ (integrating the bounded operator norm of $d\chi_p^{-1}$ along straight segments). Since six-dimensional Euclidean Hausdorff measure $\mathcal{H}^6_{\mathbb{R}^6}$ is a Haar measure on $\mathbb{R}^6$, every bounded ball has finite $\mathcal{H}^6_{\mathbb{R}^6}$-measure and every hyperplane $\{z_0 = \mathrm{const}\}$ has $\mathcal{H}^6_{\mathbb{R}^6}$-measure zero (by translation invariance and disjointness of parallel hyperplanes inside a slab of finite measure). By compactness of $M_m$ and $\Sigma_\theta$, finite covers of such chart images give $\mu_g(M_m) < \infty$ and $\mu_g(\Sigma_\theta) = 0$.
+
+Conversely, fix $p_0 \in M_m$ and a small ball $B_0 = B(x_0, \rho_0) \subset \mathrm{target}(\chi_{p_0})$ on which $g_m^{(0)}(z) \ge \delta^2 I_6$ with $\delta > 0$. Choose $\rho_1 \in (0, \rho_0 / 2)$. Any $C^1$ curve joining $p, q \in \chi_{p_0}^{-1}(B(x_0, \rho_1))$ of $g_m^{(0)}$-length strictly less than $\delta(\rho_0 - \rho_1)$ cannot leave $\chi_{p_0}^{-1}(B_0)$ (by testing against unit linear functionals $z \mapsto \langle u, z - x_0 \rangle$ and using a closed-trap connectedness argument), so $d_{g_m^{(0)}}(p, q) \ge \delta |\chi_{p_0}(p) - \chi_{p_0}(q)|$. Thus $\chi_{p_0}$ is $\delta^{-1}$-Lipschitz from $\chi_{p_0}^{-1}(B(x_0, \rho_1))$ onto the nonempty open ball $B(x_0, \rho_1) \subset \mathbb{R}^6$. Because $\mathcal{H}^6_{\mathbb{R}^6}(B(x_0, \rho_1)) > 0$ (as a countable union of translates of $B(x_0, \rho_1)$ covers $\mathbb{R}^6$), Lemma~\ref{lem:lipschitz} gives $\mu_{g_m^{(0)}}(M_m) \ge \delta^6 \mathcal{H}^6_{\mathbb{R}^6}(B(x_0, \rho_1)) > 0$.
+\end{proof}
+
+For real numbers $a < b$ with $b - a \le 1$, denote the open horizontal slab and small fiber patches by
+\begin{align*}
+S_m(a, b) &= \bigl\{ \bigl(\pi_m(\theta, x_1, x_2), \omega\bigr) \in M_m : a < \theta < b \bigr\}, \\
+P_m(a, b; E) &= \bigl\{ \bigl(\pi_m(\theta, x_1, x_2), \omega\bigr) \in M_m : a < \theta < b, \; (x_1, x_2) \in E \bigr\} \qquad (E \subset \mathbb{R}^2).
+\end{align*}
+Because $b - a \le 1$, the coordinate $\theta \in (a, b)$ of any point in $S_m(a, b)$ is uniquely determined, defining a smooth function $\Theta_{a,b} : S_m(a, b) \to (a, b)$ satisfying $c |d\Theta_{a,b}(v)| \le |v|_{g_m[w]}$ whenever $w \ge c^2 > 0$ on $(a, b)$. Any short curve starting in a strictly smaller sub-slab $S_m(a', b')$ ($a < a' < b' < b$) is therefore trapped inside $S_m(a, b)$.
+
+\begin{lemma}[Slab comparison and vertical shift invariance]\label{lem:slab}
+Let $m \ge 1$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item Let $a < b$ with $b - a \le 1$, let $w \in C^\infty(\mathbb{R})$ be positive and $1$-periodic, and suppose $0 < m_- \le w(\theta) \le m_+$ for all $\theta \in (a, b)$. Then
+\[
+m_-^3 \, \mu_{g_m^{(0)}}\bigl(S_m(a, b)\bigr) \le \mu_{g_m[w]}\bigl(S_m(a, b)\bigr) \le m_+^3 \, \mu_{g_m^{(0)}}\bigl(S_m(a, b)\bigr).
+\]
+\item For all $0 \le a < b \le 1$ and $\delta \in \mathbb{R}$ such that $0 \le a + \delta$ and $b + \delta \le 1$,
+\[
+\mu_{g_m^{(0)}}\bigl(S_m(a, b)\bigr) = \mu_{g_m^{(0)}}\bigl(S_m(a + \delta, b + \delta)\bigr).
+\]
+Consequently, for every integer $N \ge 1$ and every $k \in \{0, \ldots, N - 1\}$, $\mu_{g_m^{(0)}}(S_m(k/N, (k+1)/N)) = \frac{1}{N} \mu_{g_m^{(0)}}(M_m)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) On $S_m(a, b)$ the tangent norms satisfy $\sqrt{m_-} \, |v|_{g_m^{(0)}} \le |v|_{g_m[w]} \le \sqrt{m_+} \, |v|_{g_m^{(0)}}$. For any $a < a' < b' < b$, short curves between points of $S_m(a', b')$ stay inside $S_m(a, b)$, so Lemma~\ref{lem:lipschitz} with $f = \mathrm{id}_{M_m}$ gives $\mu_{g_m[w]}(S_m(a', b')) \le (\sqrt{m_+})^6 \mu_{g_m^{(0)}}(S_m(a', b')) \le m_+^3 \mu_{g_m^{(0)}}(S_m(a, b))$ and similarly $\mu_{g_m^{(0)}}(S_m(a', b')) \le m_-^{-3} \mu_{g_m[w]}(S_m(a, b))$. Exhausting $S_m(a, b)$ by an increasing sequence $S_m(a + \varepsilon_j, b - \varepsilon_j)$ with $\varepsilon_j \to 0^+$ and applying monotone continuity of Borel measures yields both inequalities.
+
+(2) By symmetry ($\delta \mapsto -\delta$), we may assume $\delta \ge 0$. Recall that for every $v = (v_1, v_2) \in \mathbb{R}^2$ and $\tau \in \mathbb{R}$, the affine map $\Phi_{\tau,v}(\theta, x_1, x_2) = (\theta + \tau, e^{\tau \lambda_m} x_1 + v_1, e^{-\tau \lambda_m} x_2 + v_2)$ is a local isometry of $\widetilde{g}_{\mathrm{Sol},m}$. Whenever $E \subset \mathbb{R}^2$ is measurable and contained in an open set $O \subset \mathbb{R}^2$ of Euclidean diameter at most $1/2$ (so $\pi_m$ is injective on $(c, d) \times O$ for $d - c \le 1$), $P_m(c, d; E)$ is a Borel set and:
+\begin{itemize}[leftmargin=2em]
+\item applying Lemma~\ref{lem:lipschitz} (on exhausting sub-patches, using local horizontal preservation of $\Phi_{0,v}$) gives horizontal translation invariance $\mu_{g_m^{(0)}}(P_m(c, d; v + E)) = \mu_{g_m^{(0)}}(P_m(c, d; E))$ for every $v \in \mathbb{R}^2$;
+\item setting $s = e^{\delta \lambda_m} \ge 1$ and $h = 1/(4s) > 0$ (so $h \le s h = 1/4$), the rectangles $B_1 = (0, h) \times (0, s h)$ and $B_2 = (0, s h) \times (0, h)$ both have small diameter and satisfy $\Phi_{\delta,0}((a, b) \times B_1) = (a + \delta, b + \delta) \times B_2$, so exhausting $B_1$ and $B_2$ from inside and applying Lemma~\ref{lem:lipschitz} to $\Phi_{\delta,0}$ and $\Phi_{-\delta,0}$ yields $\mu_{g_m^{(0)}}(P_m(a, b; B_1)) = \mu_{g_m^{(0)}}(P_m(a + \delta, b + \delta; B_2))$.
+\end{itemize}
+
+Now partition $\mathbb{R}^2$ into the countable grid of small half-open squares $T_{i,j} = [i/4, (i+1)/4) \times [j/4, (j+1)/4)$ ($(i, j) \in \mathbb{Z}^2$), and for each $0 \le c < d \le 1$ define a Borel measure $\nu_{c,d}$ on $\mathbb{R}^2$ by
+\[
+\nu_{c,d}(E) = \sum_{(i,j) \in \mathbb{Z}^2} \mu_{g_m^{(0)}}\bigl(P_m(c, d; E \cap T_{i,j})\bigr).
+\]
+Then $\nu_{c,d}(E) = \mu_{g_m^{(0)}}(P_m(c, d; E))$ whenever $E$ has diameter at most $1/2$, $\nu_{c,d}$ is locally finite (every unit cube meets finitely many tiles and $\mu_{g_m^{(0)}}(M_m) < \infty$), and $\nu_{c,d}$ is translation-invariant under all of $\mathbb{R}^2$ (decomposing a shifted set across the two overlapping tilings). Furthermore, on the half-open fundamental parallelogram $F_m = L_m([0, 1)^2)$ of $\Lambda_m$, the sets $P_m(c, d; F_m \cap T_{i,j})$ are pairwise disjoint and partition $S_m(c, d)$, so $\nu_{c,d}(F_m) = \mu_{g_m^{(0)}}(S_m(c, d))$.
+
+By uniqueness of Haar measure on $\mathbb{R}^2$, there exist constants $\kappa_1, \kappa_2 \in [0, \infty)$ such that $\nu_{a,b} = \kappa_1 \mathcal{L}^2$ and $\nu_{a+\delta, b+\delta} = \kappa_2 \mathcal{L}^2$, where $\mathcal{L}^2$ is two-dimensional Lebesgue measure. Evaluating on $B_1$ and $B_2$ gives
+\[
+\kappa_1 (s h^2) = \nu_{a,b}(B_1) = \mu_{g_m^{(0)}}\bigl(P_m(a, b; B_1)\bigr) = \mu_{g_m^{(0)}}\bigl(P_m(a + \delta, b + \delta; B_2)\bigr) = \nu_{a+\delta, b+\delta}(B_2) = \kappa_2 (s h^2).
+\]
+Since $0 < s h^2 < \infty$, we obtain $\kappa_1 = \kappa_2$, hence $\nu_{a,b} = \nu_{a+\delta, b+\delta}$, and evaluating both measures on $F_m$ yields $\mu_{g_m^{(0)}}(S_m(a, b)) = \mu_{g_m^{(0)}}(S_m(a + \delta, b + \delta))$. Finally, $M_m$ is the disjoint union of the open slabs $S_m(k/N, (k+1)/N)$ for $0 \le k \le N - 1$ and the null slices $\Sigma_{k/N}$ (Lemma~\ref{lem:vol-pos}), so all $N$ slabs have equal measure summing to $\mu_{g_m^{(0)}}(M_m)$.
+\end{proof}
+
+\begin{proposition}[Exact volume formula and constancy in $t$]\label{prop:volume}
+For every $m \ge 1$ and every $t \in [0, 1]$,
+\[
+\mathrm{Vol}(M_m, g_{m,t}) = \mathrm{Vol}\bigl(M_m, g_m^{(0)}\bigr) \int_0^1 u_m(\theta)^3 \, d\theta.
+\]
+In particular, $0 < \mathrm{Vol}(M_m, g_{m,t}) < \infty$ and $\mathrm{Vol}(M_m, g_{m,s}) = \mathrm{Vol}(M_m, g_{m,t})$ for all $s, t \in [0, 1]$.
+\end{proposition}
+
+\begin{proof}
+Set $V_0 = \mathrm{Vol}(M_m, g_m^{(0)}) \in (0, \infty)$ (Lemma~\ref{lem:vol-pos}) and $w = w_{m,t}$. Given $\varepsilon > 0$, uniform continuity of $w^3$ on $[0, 1]$ provides $N \ge 1$ such that $|w(\theta)^3 - w(\theta')^3| \le \varepsilon / V_0$ whenever $\theta, \theta' \in [0, 1]$ satisfy $|\theta - \theta'| \le 1/N$. On each subinterval $I_k = [k/N, (k+1)/N]$ ($0 \le k \le N - 1$), let $m_{k,-}$ and $m_{k,+}$ be the minimum and maximum of $w$ on $I_k$. Decomposing $M_m$ into the disjoint slabs $S_m(k/N, (k+1)/N)$ plus the null slices $\Sigma_{k/N}$ and applying Lemma~\ref{lem:slab}(1)--(2) gives
+\[
+\frac{V_0}{N} \sum_{k=0}^{N-1} m_{k,-}^3 \le \mathrm{Vol}(M_m, g_{m,t}) \le \frac{V_0}{N} \sum_{k=0}^{N-1} m_{k,+}^3.
+\]
+At the same time, $V_0 \int_0^1 w(\theta)^3 \, d\theta = V_0 \sum_{k=0}^{N-1} \int_{k/N}^{(k+1)/N} w(\theta)^3 \, d\theta$ obeys the very same lower and upper bounds, and the gap between the upper and lower bounds is $\frac{V_0}{N} \sum_{k=0}^{N-1} (m_{k,+}^3 - m_{k,-}^3) \le \varepsilon$. Since $\varepsilon > 0$ is arbitrary, $\mathrm{Vol}(M_m, g_{m,t}) = V_0 \int_0^1 w_{m,t}(\theta)^3 \, d\theta$. By $1$-periodicity of $u_m$, $\int_0^1 u_m(\theta + 1/2 + \beta_m t)^3 \, d\theta = \int_0^1 u_m(\theta)^3 \, d\theta$ is independent of $t$, and $\int_0^1 u_m(\theta)^3 \, d\theta \ge u_{-,m}^3 > 0$ implies $0 < \mathrm{Vol}(M_m, g_{m,t}) < \infty$.
+\end{proof}
+
+\section{Ricci Rigidity, Extremal Fiber Systole, and Pairwise Non-Isometry}\label{sec:nonisom}
+
+We now show that for every $m \ge 1$ and every distinct pair $s, t \in [0, 1]$, there is no smooth diffeomorphism $e : M_m \to M_m$ satisfying $e^* g_{m,t} = g_{m,s}$.
+
+\subsection{Coordinate covariance and universal Ricci eigenvalue separation}\label{subsec:ricci-sep}
+
+\begin{lemma}[Diffeomorphism covariance of the Ricci tensor]\label{lem:ricci-cov}
+Let $e : (M_m, g_{m,s}) \to (M_m, g_{m,t})$ be a smooth isometry, let $p \in M_m$, and let $F = \chi_{e(p)} \circ e \circ \chi_p^{-1}$ be the local representation of $e$ between preferred charts around $p$ and $e(p)$, with $x_0 = \chi_p(p)$, $y_0 = \chi_{e(p)}(e(p)) = F(x_0)$, and invertible differential $L = dF_{x_0} : \mathbb{R}^6 \to \mathbb{R}^6$. Writing $g^{(s)} = g_{m,s}(x_0)$, $g^{(t)} = g_{m,t}(y_0)$, $\mathrm{Ric}^{(s)} = \mathrm{Ric}_{g_{m,s}}(x_0)$, and $\mathrm{Ric}^{(t)} = \mathrm{Ric}_{g_{m,t}}(y_0)$, one has for all $u, v \in \mathbb{R}^6$:
+\begin{equation}\label{eq:ricci-cov}
+\sum_{i,j} u_i g^{(s)}_{ij} v_j = \sum_{r,q} (L u)_r g^{(t)}_{rq} (L v)_q, \qquad
+\sum_{i,j} u_i \mathrm{Ric}^{(s)}_{ij} v_j = \sum_{r,q} (L u)_r \mathrm{Ric}^{(t)}_{rq} (L v)_q.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Near $x_0$, the isometry relation gives $g_{m,s,ij}(x) = \sum_{p',q'} J^{p'}_i(x) g_{m,t,p'q'}(F(x)) J^{q'}_j(x)$ with Jacobian $J^{p'}_i = \partial_i F^{p'}$ and smooth inverse matrix $K^a_c(x) = (\partial_c G^a)(F(x))$, where $G = \chi_p \circ e^{-1} \circ \chi_{e(p)}^{-1}$. Thus $(g_{m,s}(x)^{-1})^{ab} = \sum_{c,d} K^a_c(x) (g_{m,t}(F(x))^{-1})^{cd} K^b_d(x)$. Differentiating $g_{m,s,ij}$, invoking symmetry of second partial derivatives $H^c_{ij} = \partial_i \partial_j F^c = H^c_{ji}$, and contracting yields the standard Christoffel transformation law
+\[
+\Gamma^{(s)a}_{ij}(x) = \sum_c K^a_c(x) \left( H^c_{ij}(x) + \sum_{p',q'} J^{p'}_i(x) J^{q'}_j(x) \Gamma^{(t)c}_{p'q'}(F(x)) \right).
+\]
+Differentiating once more, substituting $\partial_u K^a_e = -\sum_{c,d} K^a_c H^c_{ud} K^d_e$ (from $\partial_u(K J) = 0$), and antisymmetrizing in $(i, j)$ cancels all second- and third-derivative terms $\partial_i H^c_{jk} - \partial_j H^c_{ik} = 0$ and all quadratic $H$-terms, leaving the tensorial transformation
+\[
+R^{(s)a}{}_{ijk}(x_0) = \sum_{c,r,p',q'} K^a_c(x_0) J^r_i(x_0) J^{p'}_j(x_0) J^{q'}_k(x_0) R^{(t)c}{}_{rp'q'}(y_0).
+\]
+Summing over $a = i$ and applying $\sum_a K^a_c J^r_a = \delta^r_c$ gives $\mathrm{Ric}^{(s)}_{jk}(x_0) = \sum_{p',q'} J^{p'}_j(x_0) J^{q'}_k(x_0) \mathrm{Ric}^{(t)}_{p'q'}(y_0)$, which contracts against $u, v \in \mathbb{R}^6$ to the second identity in~\eqref{eq:ricci-cov}.
+\end{proof}
+
+\begin{lemma}[Universal Ricci eigenvalue ordering]\label{lem:ricci-order}
+For every $m \ge 1$ and every point $\theta \in \mathbb{R}$, writing $u = u_m(\theta) \ge u_{-,m}$ and $u' = u_m'(\theta)$, the Ricci eigenvalues of Proposition~\ref{prop:scalar} satisfy:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item $\mu_{m,0}(u) < \mu_{m,S^3}(u)$ and $\mu_{m,T^2}(u) \pm 2 \lambda_m u' / u^2 < \mu_{m,S^3}(u)$;
+\item $\mu_{m,S^3}(u) \le \mu_{m,S^3}(u_{-,m})$, with equality if and only if $u = u_{-,m}$;
+\item at $u = u_{-,m}$ (where $u' = 0$), the three eigenvalues are strictly ordered: $\mu_{m,0}(u_{-,m}) < \mu_{m,T^2}(u_{-,m}) < \mu_{m,S^3}(u_{-,m})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Set $R = R_{0,m} \ge 5 \lambda_m^2 > 0$, $\lambda = \lambda_m > 0$, $r^{-2} = r_m^{-2} = (R + 2 \lambda^2)/6 > 0$, and $E = E_m < 0$.
+
+For (1), subtracting gives
+\[
+\mu_{m,S^3}(u) - \mu_{m,0}(u) = \frac{\frac{2}{15} R + \frac{8}{3} \lambda^2}{u} + \frac{-6 E / 5}{u^3} > 0,
+\]
+since both numerators and $u$ are strictly positive. For the $T^2$-eigenvalues, we have
+\[
+\mu_{m,S^3}(u) - \left(\mu_{m,T^2}(u) \pm \frac{2 \lambda u'}{u^2}\right) = \frac{2}{u}\left(r^{-2} \mp \frac{\lambda u'}{u}\right),
+\]
+so it suffices to prove $|\lambda u' / u| < r^{-2}$. From the Hamiltonian relation $\frac{5}{2} (u')^2 + R(\frac{1}{3} u^3 - \frac{1}{2} u^2) = E < 0$ and $\frac{1}{3} R u^3 > 0$, we obtain $\frac{5}{2} (u')^2 < \frac{1}{2} R u^2$, hence $(\lambda u' / u)^2 < \frac{1}{5} \lambda^2 R$. On the other hand, using $R \ge 5 \lambda^2$ and $\lambda > 0$,
+\[
+r^{-4} - \frac{1}{5} \lambda^2 R = \frac{(R + 2 \lambda^2)^2}{36} - \frac{\lambda^2 R}{5} = \frac{5(R - 5 \lambda^2)^2 + 34 \lambda^2(R - 5 \lambda^2) + 65 \lambda^4}{180} > 0.
+\]
+Therefore $(\lambda u' / u)^2 < r^{-4}$, giving $|\lambda u' / u| < r^{-2}$.
+
+For (2), note that $2 r^{-2} - R/5 = \frac{2}{15} R + \frac{2}{3} \lambda^2 > 0$ and $-E/5 > 0$. Thus $\mu_{m,S^3}(s) = \frac{1}{6} R + (2 r^{-2} - R/5) s^{-1} + (-E/5) s^{-3}$ is a strictly decreasing function of $s > 0$; since $u \ge u_{-,m} > 0$, we have $\mu_{m,S^3}(u) \le \mu_{m,S^3}(u_{-,m})$ with equality if and only if $u = u_{-,m}$.
+
+For (3), using $E = R(\frac{1}{3} u_{-,m}^3 - \frac{1}{2} u_{-,m}^2)$ and $0 < u_{-,m} < 1$, we obtain
+\[
+\mu_{m,T^2}(u_{-,m}) - \mu_{m,0}(u_{-,m}) = \frac{2 \lambda^2 + \frac{2}{5} R(1 - u_{-,m})}{u_{-,m}} > 0
+\]
+and $\mu_{m,S^3}(u_{-,m}) - \mu_{m,T^2}(u_{-,m}) = 2 r^{-2} / u_{-,m} > 0$.
+\end{proof}
+
+For each $t \in [0, 1]$, define the extremal hypersurface
+\[
+\Sigma_{m,t} = \bigl\{ \bigl(\pi_m(-\beta_m t, x_1, x_2), \omega\bigr) : (x_1, x_2) \in \mathbb{R}^2, \; \omega \in S^3 \bigr\} \subset M_m.
+\]
+In any preferred chart at $p$, we have $p \in \Sigma_{m,t}$ if and only if $z_0 \in -\beta_m t + \mathbb{Z}$, which by Proposition~\ref{prop:delaunay}(4) holds if and only if $w_{m,t}(z_0) = u_m(z_0 + 1/2 + \beta_m t) = u_{-,m}$.
+
+\begin{corollary}[Preservation of $\Sigma_{m,t}$ and of the $T^2$-distribution]\label{cor:preserve}
+Let $e : (M_m, g_{m,s}) \to (M_m, g_{m,t})$ be a smooth isometry. For every $p \in \Sigma_{m,s}$, one has $e(p) \in \Sigma_{m,t}$, and the chart differential $L = d(\chi_{e(p)} \circ e \circ \chi_p^{-1})_{\chi_p(p)}$ maps $\mathrm{span}(\mathbf{e}_1, \mathbf{e}_2)$ into $\mathrm{span}(\mathbf{e}_1, \mathbf{e}_2)$ (that is, $(L \mathbf{e}_i)_l = 0$ for $i \in \{1, 2\}$ and $l \in \{0, 3, 4, 5\}$).
+\end{corollary}
+
+\begin{proof}
+Applying Lemma~\ref{lem:ricci-cov} to $v = \mathbf{e}_3$ at $p \in \Sigma_{m,s}$ (where $u_s = u_{-,m}$) and using Lemma~\ref{lem:ricci-order}(1) at $e(p)$ (with $u_t = w_{m,t}(y_{0,0}) \ge u_{-,m}$) yields
+\[
+\mu_{m,S^3}(u_{-,m}) g^{(s)}_{33} = \mathrm{Ric}^{(s)}(\mathbf{e}_3, \mathbf{e}_3) = \mathrm{Ric}^{(t)}(L \mathbf{e}_3, L \mathbf{e}_3) \le \mu_{m,S^3}(u_t) g^{(t)}(L \mathbf{e}_3, L \mathbf{e}_3) = \mu_{m,S^3}(u_t) g^{(s)}_{33}.
+\]
+Dividing by $g^{(s)}_{33} > 0$ gives $\mu_{m,S^3}(u_{-,m}) \le \mu_{m,S^3}(u_t)$, whence $u_t = u_{-,m}$ by Lemma~\ref{lem:ricci-order}(2) and therefore $e(p) \in \Sigma_{m,t}$. At both $p$ and $e(p)$ we now have $u = u_{-,m}$ and $u' = 0$, so for every $i \in \{1, 2\}$ and $l \in \{0, 3, 4, 5\}$, writing $\mathbf{e}_l = L w$ (as $L$ is bijective), Lemma~\ref{lem:ricci-cov} gives
+\begin{align*}
+\mu_{m,T^2}(u_{-,m}) g^{(t)}(L \mathbf{e}_i, \mathbf{e}_l)
+&= \mu_{m,T^2}(u_{-,m}) g^{(s)}(\mathbf{e}_i, w) = \mathrm{Ric}^{(s)}(\mathbf{e}_i, w) \\
+&= \mathrm{Ric}^{(t)}(L \mathbf{e}_i, \mathbf{e}_l) = \mu_l g^{(t)}(L \mathbf{e}_i, \mathbf{e}_l),
+\end{align*}
+where $\mu_0 = \mu_{m,0}(u_{-,m})$ and $\mu_3 = \mu_4 = \mu_5 = \mu_{m,S^3}(u_{-,m})$. By Lemma~\ref{lem:ricci-order}(3), $\mu_l \neq \mu_{m,T^2}(u_{-,m})$, so $(L \mathbf{e}_i)_l g^{(t)}_{ll} = g^{(t)}(L \mathbf{e}_i, \mathbf{e}_l) = 0$, and $g^{(t)}_{ll} > 0$ forces $(L \mathbf{e}_i)_l = 0$.
+\end{proof}
+
+\subsection{Affine fiber rigidity and proof of Theorems~\ref{thm:connected} and~\ref{thm:infinite}}\label{subsec:rigidity}
+
+\begin{lemma}[Local Euclidean isometry rigidity on $\mathbb{R}^2$]\label{lem:koszul}
+Let $\Psi : \mathbb{R}^2 \to \mathbb{R}^2$ be $C^\infty$ near $u_0 \in \mathbb{R}^2$ and suppose $|d\Psi_u(v)|^2 = |v|^2$ for all $u$ in a neighborhood of $u_0$ and all $v \in \mathbb{R}^2$. Then $D^2 \Psi(u_0) = 0$.
+\end{lemma}
+
+\begin{proof}
+Polarization gives $\langle d\Psi_u(v), d\Psi_u(w) \rangle = \langle v, w \rangle$ for $u$ near $u_0$ and all $v, w \in \mathbb{R}^2$. Differentiating in the direction $z \in \mathbb{R}^2$ at $u_0$ yields $\langle B(z, v), L w \rangle + \langle L v, B(z, w) \rangle = 0$, where $L = d\Psi_{u_0}$ and $B = D^2 \Psi(u_0)$ is symmetric ($B(z, v) = B(v, z)$ by Schwarz's theorem). Cyclic permutation (the Koszul identity) gives
+\begin{align*}
+2 \langle B(z, v), L w \rangle
+&= \bigl(\langle B(z, v), L w \rangle + \langle L v, B(z, w) \rangle\bigr) + \bigl(\langle B(v, z), L w \rangle + \langle L z, B(v, w) \rangle\bigr) \\
+&\quad - \bigl(\langle B(w, z), L v \rangle + \langle L z, B(w, v) \rangle\bigr) = 0.
+\end{align*}
+Since $L$ preserves Euclidean norms, $L$ is injective and hence surjective on $\mathbb{R}^2$; choosing $w \in \mathbb{R}^2$ with $L w = B(z, v)$ gives $|B(z, v)|^2 = 0$, so $B(z, v) = 0$ for all $z, v \in \mathbb{R}^2$.
+\end{proof}
+
+\begin{proposition}[Systole invariance under isometries and pairwise non-isometry]\label{prop:nonisom}
+Let $m \ge 1$ and $s, t \in [0, 1]$. If $(M_m, g_{m,s})$ and $(M_m, g_{m,t})$ are isometric, then $Q_m(\alpha_m t; 0, 1) = Q_m(\alpha_m s; 0, 1)$, and hence $s = t$.
+\end{proposition}
+
+\begin{proof}
+Smooth isometry is a symmetric relation (if $e^* g_{m,t} = g_{m,s}$, then $(e^{-1})^* g_{m,s} = g_{m,t}$), so it suffices to show that for any smooth isometry $e : (M_m, g_{m,s}) \to (M_m, g_{m,t})$ one has $Q_m(\alpha_m t; 0, 1) \le Q_m(\alpha_m s; 0, 1)$. Applying the same bound to $e^{-1}$ then gives $Q_m(\alpha_m t; 0, 1) = Q_m(\alpha_m s; 0, 1)$, which forces $s = t$ by Lemma~\ref{lem:systole}(1) and $\alpha_m > 0$.
+
+Fix the south pole $\omega_0 = \sigma_+^{-1}(0) \in S^3$ and consider the smooth universal-fiber immersion $\iota_s : \mathbb{R}^2 \to \Sigma_{m,s} \subset M_m$ defined by $\iota_s(r_1, r_2) = (\pi_m(-\beta_m s, r_1, r_2), \omega_0)$. By Corollary~\ref{cor:preserve}, $e(\iota_s(r)) \in \Sigma_{m,t}$ for all $r \in \mathbb{R}^2$, and for each $r_0 \in \mathbb{R}^2$, reading the first factor $(e(\iota_s(r)))_1$ in a preferred chart at $e(\iota_s(r_0))$ produces a smooth local lift $\psi_{r_0} : U_{r_0} \to \mathbb{R}^2$ near $r_0$ satisfying:
+\begin{itemize}[leftmargin=2em]
+\item $(e(\iota_s(r)))_1 = \pi_m(-\beta_m t, \psi_{r_0}(r)_1, \psi_{r_0}(r)_2)$ for all $r \in U_{r_0}$ (the $\theta$-coordinate stays locally constant at $-\beta_m t$ because $-\beta_m t + k$ is discrete in $k \in \mathbb{Z}$);
+\item for all $r \in U_{r_0}$ and $v = (v_1, v_2) \in \mathbb{R}^2$, since the spherical and $\theta$-components of $d(e \circ \iota_s)_r(v)$ vanish by Corollary~\ref{cor:preserve} and the positive common factor $u_{-,m}$ cancels from both sides (while $-\lambda_m(-\beta_m \tau) = \alpha_m \tau$),
+\begin{equation}\label{eq:fiber-isom}
+e^{2 \alpha_m t} \bigl(d\psi_{r_0,r}(v)_1\bigr)^2 + e^{-2 \alpha_m t} \bigl(d\psi_{r_0,r}(v)_2\bigr)^2 = e^{2 \alpha_m s} v_1^2 + e^{-2 \alpha_m s} v_2^2.
+\end{equation}
+\end{itemize}
+Conjugating $\psi_{r_0}$ by the invertible diagonal scalings $S_\tau(v_1, v_2) = (e^{\alpha_m \tau} v_1, e^{-\alpha_m \tau} v_2)$, the smooth map $\Psi = S_t \circ \psi_{r_0} \circ S_s^{-1}$ is a local Euclidean isometry near $S_s(r_0)$, so $D^2 \Psi \equiv 0$ on a ball around $S_s(r_0)$ by Lemma~\ref{lem:koszul}. Hence $d\Psi$, and therefore $d\psi_{r_0,r}$, is constant on a neighborhood of $r_0$. On the overlap of two such neighborhoods, $\psi_{r_1}(r) - \psi_{r_2}(r)$ takes values in the discrete lattice $\Lambda_m$ (as $k = 0$ is forced by equality of the first coordinate $-\beta_m t$) and is therefore locally constant, so the pointwise differential $A(r) = d\psi_{r,r} \in \mathcal{L}(\mathbb{R}^2, \mathbb{R}^2)$ is locally constant on the connected space $\mathbb{R}^2$, hence identically equal to $A_0 = A(0, 0)$. Setting $q_0 = \psi_{(0,0)}(0, 0) \in \mathbb{R}^2$, the set
+\[
+G = \bigl\{ r \in \mathbb{R}^2 : (e(\iota_s(r)))_1 = \pi_m\bigl(-\beta_m t, \, q_0 + A_0 r\bigr) \bigr\}
+\]
+contains $(0, 0)$, is closed by continuity, and is open because on a ball around any $r_0 \in G$ we have $\psi_{r_0}(r) = \psi_{r_0}(r_0) + A_0(r - r_0)$ with $\psi_{r_0}(r_0) - (q_0 + A_0 r_0) \in \Lambda_m$. By connectedness of $\mathbb{R}^2$, $G = \mathbb{R}^2$.
+
+Now evaluate at the nonzero lattice vector $r^{(1)} = \ell_m(0, 1) \in \Lambda_m$. Since $\iota_s(r^{(1)}) = \iota_s(0, 0)$, we have $\pi_m(-\beta_m t, q_0 + A_0 r^{(1)}) = \pi_m(-\beta_m t, q_0)$, which forces $A_0 r^{(1)} = \ell_m(p', q') \in \Lambda_m$ for some $(p', q') \in \mathbb{Z}^2$. From~\eqref{eq:fiber-isom} at $r = (0, 0)$,
+\[
+Q_m(\alpha_m t; p', q') = e^{2 \alpha_m t} (A_0 r^{(1)})_1^2 + e^{-2 \alpha_m t} (A_0 r^{(1)})_2^2 = e^{2 \alpha_m s} (r^{(1)})_1^2 + e^{-2 \alpha_m s} (r^{(1)})_2^2 = Q_m(\alpha_m s; 0, 1).
+\]
+Because $Q_m(\alpha_m s; 0, 1) > 0$, we have $A_0 r^{(1)} \neq (0, 0)$ and thus $(p', q') \neq (0, 0)$. Applying Lemma~\ref{lem:systole}(2) with $a = \alpha_m t \in [0, \alpha_m]$ yields
+\[
+Q_m(\alpha_m t; 0, 1) \le Q_m(\alpha_m t; p', q') = Q_m(\alpha_m s; 0, 1),
+\]
+completing the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:infinite} and~\ref{thm:connected}]
+For every integer $m \ge 1$, the smooth six-manifold $M_m = \mathrm{Sol}_{A_m} \times S^3$ constructed in Section~\ref{subsec:atlas} is compact, connected, second-countable, Hausdorff, and regular, and the family $\{g_{m,t}\}_{t \in [0, 1]}$ of Section~\ref{subsec:family} is continuous in the $C^\infty$ topology and lies in the single conformal class $[g_m^{(0)}]$. By Proposition~\ref{prop:scalar}, every $g_{m,t}$ has constant positive scalar curvature $R_{0,m} = \max(25 \pi^2, 5 \lambda_m^2) > 0$. By Proposition~\ref{prop:volume}, $\mathrm{Vol}(M_m, g_{m,t})$ satisfies $0 < \mathrm{Vol}(M_m, g_{m,t}) < \infty$ and is independent of $t \in [0, 1]$. By Proposition~\ref{prop:nonisom}, $g_{m,s}$ and $g_{m,t}$ are not isometric whenever $s \neq t$ in $[0, 1]$. This proves Theorem~\ref{thm:infinite}; specializing to $m = 1$ (where $R_{0,1} = 25 \pi^2$ by Proposition~\ref{prop:scalar}) yields Theorem~\ref{thm:connected}.
+\end{proof}
+
+\section{Nonpositive Scalar Curvature Obstruction}\label{sec:obstruction}
+
+We begin with an elementary matrix trace inequality and the second-derivative sign of the Laplace--Beltrami operator at global extrema.
+
+\begin{lemma}\label{lem:trace}
+Let $A, H \in M_n(\mathbb{R})$ with $A$ symmetric positive semidefinite and $H$ negative semidefinite ($v^T H v \le 0$ for all $v \in \mathbb{R}^n$). Then $\sum_{i,j=1}^n A_{ij} H_{ij} \le 0$. Consequently, for any smooth Riemannian $n$-manifold $(M, g)$ and any $u \in C^\infty(M)$, one has $\Delta_g u(p_{\max}) \le 0$ at any global maximum $p_{\max}$ of $u$ and $\Delta_g u(p_{\min}) \ge 0$ at any global minimum $p_{\min}$ of $u$.
+\end{lemma}
+
+\begin{proof}
+We prove the trace inequality by induction on $n$. The case $n = 0$ is vacuous. For $n + 1$, consider $A_{11} \ge 0$. If $A_{11} = 0$, evaluating $(t, 0, \ldots, 1, \ldots, 0)^T A (t, 0, \ldots, 1, \ldots, 0) = 2 t A_{1j} + A_{jj} \ge 0$ for all $t \in \mathbb{R}$ forces $A_{1j} = A_{j1} = 0$ for every $j \ge 2$, reducing immediately to the lower-right $n \times n$ block. If $A_{11} > 0$, define the $n \times n$ Schur complement $S_{ij} = A_{i+1,j+1} - A_{i+1,1} A_{j+1,1} / A_{11}$ ($1 \le i, j \le n$). Then $S$ is symmetric and positive semidefinite since $w^T S w = \tilde{w}^T A \tilde{w} \ge 0$ for $\tilde{w} = (-A_{11}^{-1} \sum_{i=1}^n A_{i+1,1} w_i, w_1, \ldots, w_n)^T$, the lower-right block $H'$ of $H$ is negative semidefinite, and with $z = (A_{11}, A_{21}, \ldots, A_{n+1,1})^T$ one has the algebraic decomposition
+\[
+\sum_{a,b=1}^{n+1} A_{ab} H_{ab} = \sum_{i,j=1}^n S_{ij} H'_{ij} + A_{11}^{-1} (z^T H z) \le 0,
+\]
+as the first term is nonpositive by the induction hypothesis and the second is nonpositive since $A_{11} > 0$ and $z^T H z \le 0$.
+
+At a global maximum $p_{\max}$ of $u \in C^\infty(M)$, working in the preferred chart with $x = \chi(p_{\max})$ and $\tilde{u} = u \circ \chi^{-1}$, all first partial derivatives $\partial_a \tilde{u}(x)$ vanish, and along every line $\tau \mapsto \tilde{u}(x + \tau v)$ the second derivative $v^T (\partial_i \partial_j \tilde{u}(x)) v$ is nonpositive, while the inverse metric matrix $g(x)^{-1}$ is symmetric positive definite (hence positive semidefinite). Therefore $\Delta_g u(p_{\max}) = \sum_{i,j} g^{ij}(x) \partial_i \partial_j \tilde{u}(x) \le 0$. Applying this to $-u$ gives $\Delta_g u(p_{\min}) \ge 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstruction}]
+By compactness and nonemptiness of $M$, the continuous function $u$ attains its global maximum at some $p_{\max} \in M$ and its global minimum at some $p_{\min} \in M$, with $0 < u(p_{\min}) \le u(p_{\max})$. By Lemma~\ref{lem:trace}, $-\kappa \Delta_g u(p_{\max}) \ge 0$ and $-\kappa \Delta_g u(p_{\min}) \le 0$. Substituting into $-\kappa \Delta_g u + R_0 u = c u^q = c u^{q-1} u$ and dividing by $u(p_{\max}) > 0$ and $u(p_{\min}) > 0$ respectively gives the two-sided sandwich
+\[
+c \, u(p_{\min})^{q-1} \le R_0 \le c \, u(p_{\max})^{q-1}.
+\]
+
+(1) Assume $R_0 < 0$. Since $u(p_{\min})^{q-1} > 0$, the left inequality forces $c < 0$. Dividing $c \, u(p_{\min})^{q-1} \le c \, u(p_{\max})^{q-1}$ by the negative number $c$ reverses the inequality to $u(p_{\max})^{q-1} \le u(p_{\min})^{q-1}$. Since $q - 1 > 0$ and $s \mapsto s^{q-1}$ is strictly increasing on $(0, \infty)$, this yields $u(p_{\max}) \le u(p_{\min})$, so $u(p_{\max}) = u(p_{\min})$ and $u$ is constant on $M$. If moreover $c = R_0 < 0$, the sandwich gives $R_0 u(p_{\min})^{q-1} = R_0$, hence $u(p_{\min})^{q-1} = 1$ and $u \equiv 1$.
+
+(2) Assume $R_0 = 0$. Then $c \, u(p_{\min})^{q-1} \le 0 \le c \, u(p_{\max})^{q-1}$; because both $u(p_{\min})^{q-1}$ and $u(p_{\max})^{q-1}$ are strictly positive, we must have $c = 0$. The partial differential equation then reduces to $-\kappa \Delta_g u \equiv 0$, so $\Delta_g u \equiv 0$ on $M$ since $\kappa > 0$. In the one-dimensional $1$-periodic $C^2$ setting $-\kappa u''(\theta) = c u(\theta)^q$ with $u > 0$, evaluating at a global maximum and minimum of $u$ on $[0, 1]$ similarly forces $c = 0$, hence $u'' \equiv 0$, so $u'$ is constant; integrating over $[0, 1]$ gives $u'(0) = \int_0^1 u'(\theta) \, d\theta = u(1) - u(0) = 0$, so $u' \equiv 0$ and $u$ is constant on $\mathbb{R}$.
+\end{proof}
+
+\section{Formal Verification}\label{sec:lean}
+
+All definitions, auxiliary lemmas, and main results of this paper have been completely formalized and machine-verified in Lean~4 (\texttt{leanprover/lean4:v4.35.0-rc2}) over Mathlib in the single $8{,}200$-line module \texttt{Mathoverflow190581.lean} (\texttt{namespace Mathoverflow190581}). The formalization contains no \texttt{sorry}, \texttt{decide}, \texttt{native\_decide}, heartbeat overrides, or custom axioms, and every exported theorem depends solely on the three standard foundational axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Table~\ref{tab:lean} records the complete public interface ($16$ definitions and abbreviations together with all $4$ exported theorems) and exact line anchors in \texttt{Mathoverflow190581.lean}.
+
+\begin{table}[htbp]
+\centering
+\caption{Public declarations in \texttt{Mathoverflow190581.lean} (\texttt{namespace Mathoverflow190581}).}\label{tab:lean}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Declaration & Mathematical role & Line \\
+\midrule
+\leandecl{Model} & Euclidean model space $\mathbb{R}^n$ & \texttt{\#L31} \\
+\leandecl{SmoothMetric} & Smooth Riemannian metric on an $n$-manifold $M$ & \texttt{\#L34} \\
+\leandecl{chartMetric} & Pullback of a metric via a preferred chart & \texttt{\#L40} \\
+\leandecl{coordinateDerivative} & Coordinate partial derivative $\partial_i f$ & \texttt{\#L48} \\
+\leandecl{christoffel} & Coordinate Christoffel symbols $\Gamma_{ij}^a$ & \texttt{\#L52} \\
+\leandecl{curvature} & Coordinate Riemann curvature components $R^a{}_{ijk}$ & \texttt{\#L60} \\
+\leandecl{ChartMetric} & Local chart metric type $\mathbb{R}^n \to \mathrm{Mat}_n(\mathbb{R})$ & \texttt{\#L68} \\
+\leandecl{ricci} & Coordinate Ricci contraction $\mathrm{Ric}_{jk} = \sum_a R^a{}_{ajk}$ & \texttt{\#L71} \\
+\leandecl{scalar} & Coordinate scalar curvature $R_g = \sum_{i,j} g^{ij} \mathrm{Ric}_{ij}$ & \texttt{\#L75} \\
+\leandecl{laplacian} & Laplace--Beltrami operator $\Delta_g u$ & \texttt{\#L79} \\
+\leandecl{metricVolume} & Riemannian Hausdorff volume $\mathcal{H}^n_{d_g}(M)$ & \texttt{\#L90} \\
+\leandecl{Time} & Parameter interval $[0, 1] \subset \mathbb{R}$ & \texttt{\#L107} \\
+\leandecl{smoothTopologyPath} & Continuity of $t \mapsto g_t$ in the $C^\infty$ topology & \texttt{\#L110} \\
+\leandecl{isometricMetrics} & Smooth diffeomorphism isometry $e^* h = g$ & \texttt{\#L119} \\
+\leandecl{requestedFamily} & Constant-scalar-curvature conformal family predicate & \texttt{\#L133} \\
+\leandecl{solMatrix} & Hyperbolic monodromy matrix $A_m \in \mathrm{SL}(2, \mathbb{Z})$ & \texttt{\#L147} \\
+\midrule
+\leandecl{mathoverflow\_190581\_monodromy\_invariants} & Prop.~\ref{prop:monodromy}: $\det(A_m)$, $\mathrm{tr}(A_m)$, $\mathrm{coker}(A_m - I_2)$ & \texttt{\#L168} \\
+\leandecl{mathoverflow\_190581\_nonpos\_obstruction} & Thm.~\ref{thm:obstruction}: nonpositive-curvature obstruction & \texttt{\#L7982} \\
+\leandecl{mathoverflow\_190581\_infinite\_family} & Thm.~\ref{thm:infinite}: family on $M_m = \mathrm{Sol}_{A_m} \times S^3$ ($m \ge 1$) & \texttt{\#L8153} \\
+\leandecl{mathoverflow\_190581\_connected} & Thm.~\ref{thm:connected}: solution on $M_1$ with $R_{g_t} \equiv 25 \pi^2$ & \texttt{\#L8181} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{thebibliography}{99}
+
+\bibitem{ACPW26}
+J.~Andrade, J.~Case, P.~Piccione, and J.~Wei, \emph{Nonhomothetic complete periodic metrics with constant scalar curvature}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{154} (2026), no.~10, 4505--4518, \url{https://doi.org/10.1090/proc/17781}.
+
+\bibitem{Bre08}
+S.~Brendle, \emph{Blow-up phenomena for the Yamabe equation}, J.\ Amer.\ Math.\ Soc.\ \textbf{21} (2008), no.~4, 951--979, \url{https://doi.org/10.1090/S0894-0347-07-00575-9}.
+
+\bibitem{BM09}
+S.~Brendle and F.~C.~Marques, \emph{Blow-up phenomena for the Yamabe equation~II}, J.\ Differential Geom.\ \textbf{81} (2009), no.~2, 225--250, \url{https://doi.org/10.4310/jdg/1231856261}.
+
+\bibitem{dLPZ12}
+L.~L.~de~Lima, P.~Piccione, and M.~Zedda, \emph{On bifurcation of solutions of the Yamabe problem in product manifolds}, Ann.\ Inst.\ H.~Poincar\'e C Anal.\ Non Lin\'eaire \textbf{29} (2012), no.~2, 261--277, \url{https://doi.org/10.1016/j.anihpc.2011.10.005}.
+
+\bibitem{HP14}
+G.~Henry and J.~Petean, \emph{Isoparametric hypersurfaces and metrics of constant scalar curvature}, Asian J.\ Math.\ \textbf{18} (2014), no.~1, 53--68, \url{https://doi.org/10.4310/AJM.2014.v18.n1.a3}.
+
+\bibitem{KMS09}
+M.~A.~Khuri, F.~C.~Marques, and R.~M.~Schoen, \emph{A compactness theorem for the Yamabe problem}, J.\ Differential Geom.\ \textbf{81} (2009), no.~1, 143--196, \url{https://doi.org/10.4310/jdg/1228400630}.
+
+\bibitem{Kob87}
+O.~Kobayashi, \emph{Scalar curvature of a metric with unit volume}, Math.\ Ann.\ \textbf{279} (1987), no.~2, 253--265, \url{https://doi.org/10.1007/BF01461722}.
+
+\bibitem{Kro14}
+K.~Kr\"oncke, \emph{Continuous family of constant scalar curvature metrics}, MathOverflow question~190581, asked December~12, 2014 (with comments by Rbega, K.~Kr\"oncke, and BS.), \url{https://mathoverflow.net/questions/190581}.
+
+\bibitem{LP87}
+J.~M.~Lee and T.~H.~Parker, \emph{The Yamabe problem}, Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{17} (1987), no.~1, 37--91, \url{https://doi.org/10.1090/S0273-0979-1987-15514-5}.
+
+\bibitem{Oba71}
+M.~Obata, \emph{The conjectures on conformal transformations of Riemannian manifolds}, J.\ Differential Geom.\ \textbf{6} (1971), no.~2, 247--258, \url{https://doi.org/10.4310/jdg/1214430407}.
+
+\bibitem{OP16}
+N.~Otoba and J.~Petean, \emph{Metrics of constant scalar curvature on sphere bundles}, Differential Geom.\ Appl.\ \textbf{46} (2016), 146--163, \url{https://doi.org/10.1016/j.difgeo.2016.02.007}.
+
+\bibitem{OP20}
+N.~Otoba and J.~Petean, \emph{Bifurcation for the constant scalar curvature equation and harmonic Riemannian submersions}, J.\ Geom.\ Anal.\ \textbf{30} (2020), no.~4, 4453--4463, \url{https://doi.org/10.1007/s12220-019-00265-5}.
+
+\bibitem{Pet10}
+J.~Petean, \emph{Metrics of constant scalar curvature conformal to Riemannian products}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{138} (2010), no.~8, 2897--2905, \url{https://doi.org/10.1090/S0002-9939-10-10293-7}.
+
+\bibitem{Pol93}
+D.~Pollack, \emph{Nonuniqueness and high energy solutions for a conformally invariant scalar equation}, Comm.\ Anal.\ Geom.\ \textbf{1} (1993), no.~3, 347--414, \url{https://doi.org/10.4310/cag.1993.v1.n3.a2}.
+
+\bibitem{Rui19}
+J.~M.~Ruiz, \emph{Multiplicity of solutions to the Yamabe equation on warped products}, J.\ Geom.\ Phys.\ \textbf{138} (2019), 44--54, \url{https://doi.org/10.1016/j.geomphys.2018.12.013}.
+
+\bibitem{Sch89}
+R.~M.~Schoen, \emph{Variational theory for the total scalar curvature functional for Riemannian metrics and related topics}, in \emph{Topics in Calculus of Variations} (Montecatini Terme, 1987), Lecture Notes in Math., vol.~1365, Springer, Berlin, 1989, pp.~120--154, \url{https://doi.org/10.1007/BFb0089180}.
+
+\bibitem{Thu82}
+W.~P.~Thurston, \emph{Three dimensional manifolds, Kleinian groups and hyperbolic geometry}, Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{6} (1982), no.~3, 357--381, \url{https://doi.org/10.1090/S0273-0979-1982-15003-0}.
+
+\end{thebibliography}
+
+\end{document}

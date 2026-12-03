@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Non-Isometric Conformal Deformations of Constant Scalar Curvature and Fixed Volume on Compact Connected Manifolds (MathOverflow 190581)"
+  description: >-
+    Complete Lean 4 affirmative resolution of MathOverflow question 190581
+    (posed by Klaus Kroncke on December 12, 2014, with comments by Rbega,
+    Klaus Kroncke, and BS.), together with the companion AMS LaTeX paper in
+    paper/mathoverflow_190581.tex. Constructs, on a countably infinite family
+    of topologically distinct compact connected smooth six-dimensional
+    manifolds M_m = Sol_{A_m} x S^3 indexed by m >= 1 (with symmetric
+    hyperbolic monodromy A_m = [[m^2 + 1, m], [m, 1]] in SL(2, Z) and first-
+    homology torsion coker(A_m - I_2) = (Z/mZ)^2 of order m^2), one-parameter
+    families of smooth Riemannian metrics g_{m, t} (t in [0, 1]) continuous in
+    the C^infty topology, varying in a single conformal class, and sharing an
+    identical positive constant scalar curvature R_{0, m} = max(25 * pi^2,
+    5 * lambda_m^2) (equal to 25 * pi^2 for m = 1) and an identical finite
+    positive six-dimensional Riemannian Hausdorff volume while remaining
+    pairwise non-isometric for all s != t. The metrics translate a smooth
+    unit-period Schoen-Delaunay solution of -5 u'' + R_{0, m} u = R_{0, m} u^2
+    along the base circle of the unimodular solvmanifold Sol_{A_m}; pairwise
+    non-isometry is proved via diffeomorphism covariance of the Ricci tensor,
+    strict Ricci eigenvalue separation pinning the unique extremal hypersurface
+    and its flat T^2 distribution, affine fiber rigidity, and strict decrease
+    of the extremal T^2 systole. A companion maximum-principle obstruction
+    proves that positive scalar curvature is necessary.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.DG", "math.AP"]
+  msc2020: ["53C21", "34C25", "53C18", "53C30", "58J60"]
+
+sources:
+  - title: "Non-Isometric Conformal Deformations of Constant Scalar Curvature and Fixed Volume on Compact Connected Manifolds"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_190581.tex"
+    relationship: "other"
+    note: "Original affirmative resolution of MathOverflow question 190581 across infinitely many compact connected six-manifolds M_m = Sol_{A_m} x S^3 (m >= 1), combining unit-period Schoen-Delaunay solutions of the six-dimensional Yamabe ODE, unimodular Sol_3 Haar-measure volume invariance, Ricci-eigenvalue isolation of the extremal flat T^2 fiber with strictly decreasing systole, and the sharp nonpositive-scalar-curvature maximum-principle obstruction; formalized in Mathoverflow190581.lean with AMS paper paper/mathoverflow_190581.{tex,pdf}."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Continuous family of constant scalar curvature metrics"
+    authors:
+      - "Klaus Kroncke"
+    type: "website"
+    location: "https://mathoverflow.net/questions/190581"
+    relationship: "background"
+    note: "Source MathOverflow question 190581 (asked December 12, 2014, with comments 475169 by Rbega, 475476 by Klaus Kroncke, and 475545 by BS.), asking whether a compact smooth manifold admits a C^infty-continuous one-parameter family of pairwise non-isometric smooth Riemannian metrics in a fixed conformal class with identical constant scalar curvature and fixed volume."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+  - title: "The Yamabe problem"
+    authors:
+      - "J. M. Lee"
+      - "T. H. Parker"
+    type: "paper"
+    location: "Bull. Amer. Math. Soc. (N.S.) 17 (1987), no. 1, 37-91 (doi:10.1090/S0273-0979-1987-15514-5)"
+    relationship: "background"
+    note: "Standard reference on the conformal scalar curvature equation and uniqueness of unit-volume constant scalar curvature metrics in nonpositive Yamabe classes."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing differential-geometric and ODE proof discovery, Lean 4 formalization over Mathlib, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from Klaus Kroncke's MathOverflow question 190581 (December 2014, with comments by Rbega and BS.); formalized over Mathlib without sorry, decide, native_decide, heartbeat overrides, or custom axioms, and verified independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents discovered the unimodular Anosov solvmanifold-sphere construction M_m = Sol_{A_m} x S^3 with translated unit-period Schoen-Delaunay conformal factor, the Ricci-eigenvalue and extremal-torus-systole non-isometry invariant, and the nonpositive scalar curvature obstruction, wrote Mathoverflow190581.lean, and prepared paper/mathoverflow_190581.tex."
+
+fidelity:
+  divergences: >-
+    None. Smooth manifolds are formalized via Mathlib ChartedSpace (Model n) M
+    and IsManifold with smooth Riemannian metrics SmoothMetric n M, C^infty
+    topology path continuity smoothTopologyPath, coordinate Christoffel,
+    Riemann, Ricci, scalar curvature, and Laplace-Beltrami operators (scalar
+    curvature positive on round spheres), Riemannian Hausdorff volume
+    metricVolume (finite, strictly positive, and t-independent), pointwise
+    positive C^infty conformal equivalence, and C^infty diffeomorphism isometry
+    isometricMetrics. Both mathoverflow_190581_connected and
+    mathoverflow_190581_infinite_family additionally enforce ConnectedSpace M,
+    SecondCountableTopology M, T2Space M, and T3Space M, avoiding trivial
+    disconnected constant-rescaling examples, and explicitly include the fixed-
+    volume requirement from Klaus Kroncke's comment 475476.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and comparator across all four exported theorems (zero sorry, zero decide or native_decide, zero maxHeartbeats overrides, depending solely on propext, Classical.choice, and Quot.sound), independent high-precision numerical and symbolic verification of all Christoffel symbols, Ricci eigenvalues, scalar curvature cancellation, Schoen-Delaunay turning points, and systole bounds, and programmatic alignment and citation checks against paper/mathoverflow_190581.tex."
+
+alignment:
+  namespace: "Mathoverflow190581"
+  statements:
+    - source: "Proposition 1.3 (paper/mathoverflow_190581.tex); hyperbolic SL(2, Z) monodromy invariants and first-homology torsion (Z/mZ)^2"
+      lean: "Mathoverflow190581.mathoverflow_190581_monodromy_invariants"
+      module: "Mathoverflow190581"
+      status: "proved"
+      note: "Proves det(solMatrix m) = 1, trace(solMatrix m) = m^2 + 2, and the additive group isomorphism Z^2 / (A_m - I_2) Z^2 = (Z/mZ) x (Z/mZ) of order m^2 for every m >= 1."
+    - source: "Theorem 1.4 (paper/mathoverflow_190581.tex); sharp maximum-principle obstruction for nonpositive scalar curvature"
+      lean: "Mathoverflow190581.mathoverflow_190581_nonpos_obstruction"
+      module: "Mathoverflow190581"
+      status: "proved"
+      note: "Proves for positive smooth solutions of -kappa * laplacian g u + R_0 * u = c * u^q (kappa > 0, q > 1) on compact nonempty manifolds that R_0 < 0 forces c < 0 and constant u (u = 1 if c = R_0), and R_0 = 0 forces c = 0 and laplacian g u = 0 (and constancy for 1-periodic C^2 solutions on R)."
+    - source: "Theorem 1.2 (paper/mathoverflow_190581.tex); countable family of topologically distinct compact connected six-manifolds M_m = Sol_{A_m} x S^3 admitting requested conformal families"
+      lean: "Mathoverflow190581.mathoverflow_190581_infinite_family"
+      module: "Mathoverflow190581"
+      status: "proved"
+      note: "Constructs for every m >= 1 on M_m = Sol_{A_m} x S^3 a C^infty-continuous conformal family g_{m, t} (t in [0, 1]) of constant positive scalar curvature max(25 * pi^2, 5 * lambda_m^2), fixed finite positive volume, and pairwise non-isometric metrics."
+    - source: "Theorem 1.1 (paper/mathoverflow_190581.tex); affirmative answer to MathOverflow 190581 on the compact connected six-manifold Sol_{A_1} x S^3"
+      lean: "Mathoverflow190581.mathoverflow_190581_connected"
+      module: "Mathoverflow190581"
+      status: "proved"
+      note: "Proves existence of a compact, connected, second-countable, T2 and T3 smooth six-manifold admitting a family g : [0, 1] -> SmoothMetric 6 M satisfying requestedFamily g with constant scalar curvature 25 * pi^2 and finite positive fixed volume."
+
+acknowledgements: >-
+  Klaus Kroncke, for posing MathOverflow question 190581 and clarifying volume
+  normalization in comment 475476; Rbega and BS., for comments 475169 and
+  475545 on the question; and the Lean 4 and Mathlib communities, for the
+  differential-geometry, analysis, and Hausdorff-measure libraries underlying
+  this formalization.
