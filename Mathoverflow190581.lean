@@ -3372,7 +3372,6 @@ private lemma map_rHs {m : ℕ} (g₁ g₂ : SmoothMetric 6 (Mf m))
     have hpq : riemDist g₁ p q ≤ ed₁ (t n) := (riemEMetric_edist g₁ p q) ▸
         (show @EDist.edist (Mf m) em₁.toEDist p q ≤ ed₁ (t n) from
          le_iSup₂_of_le p hpt (le_iSup₂_of_le q hqt le_rfl))
-    rw [riemEMetric_edist]
     exact (hscale p hpU q hqU (hpq.trans ((hdiam n).trans (min_le_left _ _)))).trans
       (mul_le_mul_of_nonneg_left hpq bot_le)
   have hdiam' : ∀ n, ed₂ (t' n) ≤ r₂ := fun n =>
